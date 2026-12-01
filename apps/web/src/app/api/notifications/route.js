@@ -146,8 +146,12 @@ export async function GET(req) {
 
   // Notification type filter
   if (type) {
-    conditions.push(`en.notification_type = $${values.length + 1}`)
-    values.push(type)
+    if (type === 'recruitment') {
+      conditions.push(`(en.notification_type = 'recruitment' OR en.notification_type = 'correction')`)
+    } else {
+      conditions.push(`en.notification_type = $${values.length + 1}`)
+      values.push(type)
+    }
   }
 
   // Organization filter — supports comma-separated multi-org (e.g. org=MPSC,SSC)

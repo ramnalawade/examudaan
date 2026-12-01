@@ -14,19 +14,28 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 
 function AuthSuccessContent() {
-  const router       = useRouter()
+  const router = useRouter()
   const searchParams = useSearchParams()
 
   useEffect(() => {
     const at = searchParams.get('at')  // access token
     const rt = searchParams.get('rt')  // refresh token
-    const u  = searchParams.get('u')   // user JSON
+    const u = searchParams.get('u')   // user JSON
 
     if (at) {
       try {
-        localStorage.setItem('eu_access_token',  at)
+        let userJsonStr = '{}'
+        if (u) {
+          try {
+            userJsonStr = decodeURIComponent(u)
+          } catch {
+            userJsonStr = u
+          }
+        }
+        localStorage.setItem('eu_access_token', at)
         localStorage.setItem('eu_refresh_token', rt || '')
-        localStorage.setItem('eu_user',          decodeURIComponent(u || '{}'))
+        localStorage.setItem('eu_user', userJsonStr)
+        window.dispatchEvent(new Event('storage'))
       } catch {
         // localStorage might be unavailable in some browsers
         console.warn('[auth-success] Could not write to localStorage')

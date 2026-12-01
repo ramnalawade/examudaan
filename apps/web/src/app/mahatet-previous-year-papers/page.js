@@ -14,9 +14,9 @@ import styles from './mahatetPyq.module.css'
 
 export const metadata = {
   title: {
-    absolute: 'MAHA TET Previous Year Question Papers & Answer Keys (PDF) | ExamUdaan',
+    absolute: 'MAHA TET Previous Year Question Papers & Answer Keys (महाटीईटी प्रश्नपत्रिका) | ExamUdaan',
   },
-  description: 'Download official MAHA TET previous year question papers (2013–2026) and final answer keys for Paper 1 (Primary) and Paper 2 (Math-Science & Social Studies) in Marathi, English & Hindi.',
+  description: 'View official MAHA TET previous year question papers (2013–2026) and final answer keys (महाटीईटी प्रश्नपत्रिका व उत्तरतालिका) for Paper 1 & Paper 2 in browser.',
   keywords: [
     'maha tet question paper', 'mahatet previous year question paper pdf',
     'maha tet answer key 2024', 'maha tet answer key 2025', 'maha tet question paper marathi',

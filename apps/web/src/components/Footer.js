@@ -29,8 +29,10 @@ export default function Footer() {
     { label: isMarathi ? 'MPSC गट ब (PSI / STI / ASO)' : 'MPSC Group B (PSI/STI/ASO)', href: '/mpsc/group-b-previous-year-papers' },
     { label: isMarathi ? 'MPSC गट क (लिपिक, कर सहायक)' : 'MPSC Group C Services', href: '/mpsc/group-c-previous-year-papers' },
     { label: isMarathi ? 'MPSC राज्यसेवा २०२६' : 'MPSC State Services 2026', href: '/mpsc/rajyaseva-previous-year-papers' },
-    { label: isMarathi ? 'रेल्वे भरती (RRB NTPC)' : 'Railway RRB NTPC & Group D', href: '/jobs/org/rrb' },
-    { label: isMarathi ? 'कर्मचारी निवड (SSC CGL & CHSL)' : 'SSC CGL & CHSL Combined', href: '/jobs/org/ssc' },
+    { label: isMarathi ? 'रेल्वे भरती २०२६ (RRB ALP & NTPC)' : 'Railway Recruitment 2026 (RRB)', href: '/railway-recruitment-2026' },
+    { label: isMarathi ? 'कर्मचारी निवड आयोग (SSC 2026)' : 'Staff Selection Commission (SSC 2026)', href: '/ssc-recruitment-2026' },
+    { label: isMarathi ? 'जिल्हा परिषद भरती २०२६ (ZP)' : 'Zilla Parishad Bharti 2026 (ZP)', href: '/zilla-parishad-bharti-2026' },
+    { label: isMarathi ? 'आरोग्य विभाग भरती २०२६ (DMER)' : 'Arogya Vibhag Bharti 2026 (DMER)', href: '/arogya-vibhag-bharti-2026' },
     { label: isMarathi ? 'महाराष्ट्र शिक्षक पात्रता परीक्षा (TET)' : 'Maharashtra TET (MAHA TET)', href: '/mahatet-previous-year-papers' },
   ]
 

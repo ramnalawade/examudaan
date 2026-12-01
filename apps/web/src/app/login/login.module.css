@@ -1,0 +1,247 @@
+/* ============================================================
+   login.module.css — Login Page Modular CSS
+   Zero Inline Styles Policy Compliant
+   ============================================================ */
+
+.pageWrapper {
+  min-height: calc(100vh - 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--background);
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 900px;
+}
+
+.illustrationBg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 20% 30%, #a33900 0%, transparent 50%), radial-gradient(circle at 80% 70%, #686361 0%, transparent 50%);
+}
+
+.brandCenter {
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brandIconWrap {
+  width: 72px;
+  height: 72px;
+  background: var(--primary);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.brandIcon {
+  font-size: 40px;
+  color: #ffffff;
+}
+
+.brandTitle {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+.brandSubtitle {
+  font-size: 16px;
+  color: var(--on-surface-variant);
+  margin-top: 8px;
+}
+
+.featureList {
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--outline-variant);
+}
+
+.featureIcon {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.featureText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+
+.mobileLogo {
+  text-align: center;
+  margin-bottom: 24px;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileLogo {
+    display: block;
+  }
+}
+
+.mobileLogoTitle {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0;
+}
+
+.headerTextGroup {
+  margin-bottom: 20px;
+}
+
+.welcomeTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.welcomeSubtitle {
+  font-size: 15px;
+  color: var(--secondary);
+  margin-top: 4px;
+}
+
+.errorBanner {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.successBanner {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  color: #16a34a;
+  font-size: 14px;
+}
+
+.tabIcon {
+  font-size: 16px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.otpInput {
+  letter-spacing: 0.2em;
+  text-align: center;
+  font-size: 20px;
+}
+
+.btnChangeEmail {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  padding: 4px 0;
+}
+
+.submitBtnFull {
+  width: 100%;
+  justify-content: center;
+}
+
+.submitBtnLoading {
+  width: 100%;
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.helperText {
+  text-align: center;
+  font-size: 13px;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.textBtnLink {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+}
+
+.googleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  width: 100%;
+  padding: 11px 0;
+}
+
+.signUpPrompt {
+  text-align: center;
+  font-size: 15px;
+  color: var(--secondary);
+  margin-top: 20px;
+}
+
+.signUpLink {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 380px) {
+  .pageWrapper {
+    padding: 8px;
+  }
+  .brandTitle {
+    font-size: 26px;
+  }
+  .welcomeTitle {
+    font-size: 20px;
+  }
+  .welcomeSubtitle {
+    font-size: 13px;
+  }
+  .featureItem {
+    padding: 10px 12px;
+  }
+}
+

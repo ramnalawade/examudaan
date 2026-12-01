@@ -25,6 +25,7 @@ async function mpscNotificationsHandler(request) {
         OR title ILIKE '%MPSC%' 
         OR title ILIKE '%Maharashtra Public Service%' 
         OR source_url ILIKE '%mpsc.gov.in%'
+        OR organization_id IN (SELECT id FROM organizations WHERE acronym = 'MPSC')
         OR (ai_extracted_data IS NOT NULL AND ai_extracted_data->>'is_mpsc' = 'true'))`
     ]
     const params = []
@@ -85,7 +86,7 @@ async function mpscNotificationsHandler(request) {
              ai_extracted_data
       FROM exam_notifications
       WHERE ${whereSql}
-      ORDER BY COALESCE(published_at, created_at) DESC, id DESC
+      ORDER BY COALESCE(published_at, apply_start_date, created_at) DESC, id DESC
       LIMIT ${limit} OFFSET ${offset}
     `
     const rows = await query(dataSql, params)

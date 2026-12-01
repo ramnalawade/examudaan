@@ -186,7 +186,7 @@ export default async function SyllabusDetailPage({ params }) {
                || null
 
   const allLinks = [
-    { label: 'Download Official Syllabus PDF', url: pdfLink,                                                  icon: 'picture_as_pdf' },
+    { label: 'View Official Syllabus PDF', url: pdfLink,                                                  icon: 'picture_as_pdf' },
     { label: 'Official Website',               url: en.application_links?.official_website || en.org_website, icon: 'language' },
     { label: 'Apply for Related Recruitment',  url: en.application_links?.apply_online,                      icon: 'open_in_new' },
     { label: 'Check Result',                   url: en.application_links?.result_link,                       icon: 'assignment_turned_in' },
@@ -336,8 +336,8 @@ export default async function SyllabusDetailPage({ params }) {
                 className="btn-primary btn-primary-lg"
                 id="syllabus-pdf-btn"
               >
-                <span className="material-symbols-outlined fill" style={{ fontSize: 18 }}>download</span>
-                <T k="card.official_pdf" fallback="Download Official Syllabus" />
+                <span className="material-symbols-outlined fill" style={{ fontSize: 18 }}>visibility</span>
+                <T k="card.official_pdf" fallback="View Official Syllabus" />
               </a>
             )}
             {(en.application_links?.official_website || en.org_website) && (
@@ -393,8 +393,8 @@ export default async function SyllabusDetailPage({ params }) {
                   style={{ display: 'inline-flex', gap: 8 }}
                   id="thin-syllabus-pdf-btn"
                 >
-                  <span className="material-symbols-outlined" style={{ fontSize: 18 }}>download</span>
-                  <T k="detail.view_pdf" fallback="Download Official Syllabus" />
+                  <span className="material-symbols-outlined" style={{ fontSize: 18 }}>visibility</span>
+                  <T k="detail.view_pdf" fallback="View Official Syllabus" />
                 </a>
               </section>
             ) : null}

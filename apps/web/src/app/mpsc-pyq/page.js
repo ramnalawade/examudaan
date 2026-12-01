@@ -262,6 +262,47 @@ export default async function MpscPyqPage({ searchParams }) {
               Explore Complete 1,100+ Bilingual MPSC PYQ Bank →
             </Link>
           </div>
+
+          {/* Direct Cross-Links to Top Maharashtra Direct Exam Paper Hubs */}
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionTag}>Maharashtra State Paper Hubs</span>
+            <h2 className={styles.sectionTitle}>Other Top Maharashtra Question Papers &amp; Keys (पोलीस, तलाठी, महाटीईटी)</h2>
+          </div>
+          <div className={styles.cadreGrid}>
+            <div className={styles.cadreCard}>
+              <div>
+                <span className={styles.cadreBadge}>Police Bharti</span>
+                <h3 className={styles.cadreTitle}>Maharashtra Police Bharti Papers</h3>
+                <div className={styles.cadreSubtitle}>पोलीस शिपाई, चालक व SRPF प्रश्नपत्रिका</div>
+              </div>
+              <Link href="/police-bharti-question-papers" className={styles.cadreLinkBtn}>
+                <span className={styles.btnLabel}>View Police Papers &amp; Keys</span>
+                <span className={styles.btnArrow}>→</span>
+              </Link>
+            </div>
+            <div className={styles.cadreCard}>
+              <div>
+                <span className={styles.cadreBadge}>TCS Pattern</span>
+                <h3 className={styles.cadreTitle}>Maharashtra Talathi Bharti Papers</h3>
+                <div className={styles.cadreSubtitle}>तलाठी भरती मागील प्रश्नपत्रिका व उत्तरतालिका</div>
+              </div>
+              <Link href="/talathi-question-papers" className={styles.cadreLinkBtn}>
+                <span className={styles.btnLabel}>View Talathi Papers &amp; Keys</span>
+                <span className={styles.btnArrow}>→</span>
+              </Link>
+            </div>
+            <div className={styles.cadreCard}>
+              <div>
+                <span className={styles.cadreBadge}>MSCE Pune</span>
+                <h3 className={styles.cadreTitle}>MAHA TET Question Papers</h3>
+                <div className={styles.cadreSubtitle}>महाटीईटी पेपर १ व २ प्रश्नपत्रिका व उत्तरतालिका</div>
+              </div>
+              <Link href="/mahatet-previous-year-papers" className={styles.cadreLinkBtn}>
+                <span className={styles.btnLabel}>View MAHA TET Papers &amp; Keys</span>
+                <span className={styles.btnArrow}>→</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

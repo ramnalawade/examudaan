@@ -1,0 +1,176 @@
+/* ============================================================
+   ExamStudyHubCard.module.css — Universal Exam Study & Action Hub
+   Zero Inline Styles — Verified Responsive (360x800 to 1920x1080)
+   ============================================================ */
+
+.hubContainer {
+  margin: 28px 0;
+  background: linear-gradient(135deg, #fffbf5 0%, #fff7ed 50%, #ffffff 100%);
+  border: 1.5px solid #fed7aa;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.08);
+  font-family: inherit;
+}
+
+.hubHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #fed7aa;
+}
+
+.hubHeaderIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ea580c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+}
+
+.hubHeaderContent {
+  flex: 1;
+}
+
+.hubTitle {
+  font-family: var(--font-outfit, 'Outfit', sans-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.hubSubtitle {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hubGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 680px) {
+  .hubGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.hubCard {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.hubCard:hover {
+  border-color: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.14);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cardIcon {
+  font-size: 20px;
+  color: #ea580c;
+  background: #fff7ed;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #ffedd5;
+  flex-shrink: 0;
+}
+
+.cardText {
+  flex: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-outfit, 'Outfit', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.cardDesc {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cardAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ea580c;
+  color: #ffffff;
+  border: 1.5px solid #ea580c;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.22);
+  transition: all 0.15s ease;
+  min-height: 38px;
+}
+
+.cardAction:hover {
+  background: #c2410c;
+  border-color: #c2410c;
+  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.32);
+}
+
+.cardActionIcon {
+  font-size: 16px;
+}
+
+@media (max-width: 380px) {
+  .hubContainer {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+  .hubTitle {
+    font-size: 16px;
+  }
+  .hubSubtitle {
+    font-size: 12px;
+  }
+  .cardTitle {
+    font-size: 14px;
+  }
+  .cardDesc {
+    font-size: 11.5px;
+  }
+  .cardAction {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}

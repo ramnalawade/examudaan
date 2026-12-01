@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-11-08 16:36:00",
+  "portalSource": "https://mahabhumi.gov.in",
+  "organization": "Revenue and Forest Department, Maharashtra (महसूल व वन विभाग)",
+  "acronym": "MAHABHUMI",
+  "totalExamSets": 8,
+  "totalWithKey": 8,
+  "yearsCovered": [
+    2023,
+    2019
+  ],
+  "items": [
+    {
+      "id": "talathi-2023-shift1",
+      "year": 2023,
+      "paperId": "talathi_2023_s1",
+      "shift": "TCS Shift 1 (Phase 1)",
+      "district": "All Maharashtra Districts (TCS CBT)",
+      "date": "August 17, 2023",
+      "stageGroup": "tcs-cbt",
+      "stageLabel": "TCS CBT (Phase 1)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Talathi Bharti 2023 Official TCS Shift 1 Question Paper",
+      "titleMr": "तलाठी भरती २०२३ अधिकृत TCS शिफ्ट १ प्रश्नपत्रिका",
+      "pattern": "100 Qs / 200 Marks / 120 Mins (No Negative Marking)",
+      "questionPaper": {
+        "fileName": "Talathi_2023_Shift1.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2023_Shift1_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "talathi-2023-shift2",
+      "year": 2023,
+      "paperId": "talathi_2023_s2",
+      "shift": "TCS Shift 2 (Phase 1)",
+      "district": "All Maharashtra Districts (TCS CBT)",
+      "date": "August 18, 2023",
+      "stageGroup": "tcs-cbt",
+      "stageLabel": "TCS CBT (Phase 1)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Talathi Bharti 2023 Official TCS Shift 2 Question Paper",
+      "titleMr": "तलाठी भरती २०२३ अधिकृत TCS शिफ्ट २ प्रश्नपत्रिका",
+      "pattern": "100 Qs / 200 Marks / 120 Mins (No Negative Marking)",
+      "questionPaper": {
+        "fileName": "Talathi_2023_Shift2.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2023_Shift2_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "talathi-2023-shift3",
+      "year": 2023,
+      "paperId": "talathi_2023_s3",
+      "shift": "TCS Shift 3 (Phase 2)",
+      "district": "All Maharashtra Districts (TCS CBT)",
+      "date": "August 28, 2023",
+      "stageGroup": "tcs-cbt",
+      "stageLabel": "TCS CBT (Phase 2)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Talathi Bharti 2023 Official TCS Shift 3 Question Paper",
+      "titleMr": "तलाठी भरती २०२३ अधिकृत TCS शिफ्ट ३ प्रश्नपत्रिका",
+      "pattern": "100 Qs / 200 Marks / 120 Mins (No Negative Marking)",
+      "questionPaper": {
+        "fileName": "Talathi_2023_Shift3.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2023_Shift3_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "talathi-2023-shift4",
+      "year": 2023,
+      "paperId": "talathi_2023_s4",
+      "shift": "TCS Shift 1 (Phase 3)",
+      "district": "All Maharashtra Districts (TCS CBT)",
+      "date": "September 10, 2023",
+      "stageGroup": "tcs-cbt",
+      "stageLabel": "TCS CBT (Phase 3)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Talathi Bharti 2023 Official TCS Phase 3 Question Paper",
+      "titleMr": "तलाठी भरती २०२३ अधिकृत TCS फेज ३ प्रश्नपत्रिका",
+      "pattern": "100 Qs / 200 Marks / 120 Mins (No Negative Marking)",
+      "questionPaper": {
+        "fileName": "Talathi_2023_Shift4.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2023_Shift4_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "talathi-2019-pune",
+      "year": 2019,
+      "paperId": "talathi_2019_pune",
+      "shift": "Pune District Written Paper",
+      "district": "Pune District Revenue Cadre",
+      "date": "July 2019",
+      "stageGroup": "district-paper",
+      "stageLabel": "District Revenue Paper",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Pune District Talathi Bharti Written Question Paper 2019",
+      "titleMr": "पुणे जिल्हा तलाठी भरती लेखी प्रश्नपत्रिका २०१९",
+      "pattern": "100 Qs / 200 Marks / 120 Mins",
+      "questionPaper": {
+        "fileName": "Talathi_2019_Pune.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2019_Pune_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "talathi-2019-nashik",
+      "year": 2019,
+      "paperId": "talathi_2019_nashik",
+      "shift": "Nashik District Written Paper",
+      "district": "Nashik District Revenue Cadre",
+      "date": "July 2019",
+      "stageGroup": "district-paper",
+      "stageLabel": "District Revenue Paper",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Nashik District Talathi Bharti Written Paper 2019",
+      "titleMr": "नाशिक जिल्हा तलाठी भरती लेखी प्रश्नपत्रिका २०१९",
+      "pattern": "100 Qs / 200 Marks / 120 Mins",
+      "questionPaper": {
+        "fileName": "Talathi_2019_Nashik.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2019_Nashik_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "talathi-2019-nagpur",
+      "year": 2019,
+      "paperId": "talathi_2019_nagpur",
+      "shift": "Nagpur District Written Paper",
+      "district": "Nagpur District Revenue Cadre",
+      "date": "July 2019",
+      "stageGroup": "district-paper",
+      "stageLabel": "District Revenue Paper",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Nagpur District Talathi Bharti Written Question Paper 2019",
+      "titleMr": "नागपूर जिल्हा तलाठी भरती लेखी प्रश्नपत्रिका २०१९",
+      "pattern": "100 Qs / 200 Marks / 120 Mins",
+      "questionPaper": {
+        "fileName": "Talathi_2019_Nagpur.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2019_Nagpur_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "talathi-2019-aurangabad",
+      "year": 2019,
+      "paperId": "talathi_2019_aurangabad",
+      "shift": "Chhatrapati Sambhajinagar Paper",
+      "district": "Aurangabad District Revenue Cadre",
+      "date": "July 2019",
+      "stageGroup": "district-paper",
+      "stageLabel": "District Revenue Paper",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Chhatrapati Sambhajinagar Talathi Bharti Paper 2019",
+      "titleMr": "छत्रपती संभाजीनगर तलाठी भरती लेखी प्रश्नपत्रिका २०१९",
+      "pattern": "100 Qs / 200 Marks / 120 Mins",
+      "questionPaper": {
+        "fileName": "Talathi_2019_Aurangabad.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Talathi_2019_Aurangabad_Key.pdf",
+        "downloadUrl": "https://mahabhumi.gov.in"
+      },
+      "hasKey": true
+    }
+  ]
+}
+

@@ -31,26 +31,100 @@ const URGENT_OPENINGS = [
   },
   {
     id: 'rrb-ntpc',
-    title: 'RRB Non-Technical Popular Categories (NTPC)',
-    title_mr: 'रेल्वे भरती बोर्ड (RRB NTPC) भरती २०२६',
+    title: 'RRB Non-Technical Popular Categories (NTPC & ALP)',
+    title_mr: 'रेल्वे भरती बोर्ड (RRB NTPC व ALP) भरती २०२६',
     dept: 'Indian Railways',
     vacancies: '11,558 Posts',
-    closingText: 'Closes in 5 Days',
-    slug: 'rrb-non-technical-popular-categories-ntpc-2026',
+    closingText: 'Active Updates',
+    href: '/railway-recruitment-2026',
+    slug: 'railway-recruitment-2026',
   },
   {
     id: 'ssc-cgl',
-    title: 'Staff Selection Commission SSC CGL 2026',
-    title_mr: 'कर्मचारी निवड आयोग (SSC CGL) भरती २०२६',
-    dept: 'Group B & C Central',
+    title: 'Staff Selection Commission SSC CGL & Selection Posts',
+    title_mr: 'कर्मचारी निवड आयोग (SSC CGL व फेज-१३) भरती २०२६',
+    dept: 'Group B & C Central / WR',
     vacancies: '17,727 Posts',
-    closingText: 'Closes in 8 Days',
-    slug: 'ssc-combined-graduate-level-cgl-2026',
+    closingText: 'Active Updates',
+    href: '/ssc-recruitment-2026',
+    slug: 'ssc-recruitment-2026',
+  },
+  {
+    id: 'zp-bharti',
+    title: 'Maharashtra Zilla Parishad (Gramsevak & Arogya Sevak)',
+    title_mr: 'महाराष्ट्र जिल्हा परिषद भरती (ग्रामसेवक व आरोग्य सेवक)',
+    dept: 'Rural Development Dept (RDD)',
+    vacancies: '19,460 Posts',
+    closingText: 'Active Recruitment',
+    href: '/zilla-parishad-bharti-2026',
+    slug: 'zilla-parishad-bharti-2026',
+  },
+  {
+    id: 'dmer-health',
+    title: 'Arogya Vibhag & DMER Staff Nurse & Medical Officer',
+    title_mr: 'आरोग्य विभाग व DMER अधिपरिचारिका व वैद्यकीय अधिकारी',
+    dept: 'Medical Education & Health',
+    vacancies: '5,182 Posts',
+    closingText: 'Walk-ins Active',
+    href: '/arogya-vibhag-bharti-2026',
+    slug: 'arogya-vibhag-bharti-2026',
   },
 ]
 
 // ── 1B. "What's New on ExamUdaan" (New Releases, Blogs, AI Tools, Calculators & PYQs) ────
 const WHATS_NEW_ITEMS = [
+  {
+    id: 'wn-rrb',
+    badge: 'RRB RAILWAY 2026',
+    badge_mr: 'रेल्वे भरती २०२६',
+    badgeClass: 'badgePyq',
+    title: 'RRB Railway Recruitment 2026: Official ALP, Technician, NTPC & JE Hub',
+    title_mr: 'रेल्वे भरती बोर्ड (RRB) २०२६: ALP, तंत्रज्ञ, NTPC व कनिष्ठ अभियंता अधिकृत सूचना',
+    subtitle: '75+ official CEN notices, exam city intimation, objection trackers & verified answer keys.',
+    subtitle_mr: '७५+ अधिकृत CEN सूचना, परीक्षा शहर माहिती, आक्षेप ट्रॅकर व उत्तरतालिका थेट rrbapply.gov.in वरून.',
+    href: '/railway-recruitment-2026',
+    ctaText: 'Open Railway Hub ↗',
+    ctaText_mr: 'रेल्वे हब पहा ↗',
+  },
+  {
+    id: 'wn-ssc',
+    badge: 'SSC WR 2026',
+    badge_mr: 'SSC मुंबई २०२६',
+    badgeClass: 'badgeTool',
+    title: 'SSC CGL, CHSL, MTS & Selection Posts Phase-XIII (WR Mumbai) Hub',
+    title_mr: 'कर्मचारी निवड आयोग (SSC): CGL, CHSL, MTS व फेज-१३ अधिकृत सूचना व निकाल',
+    subtitle: 'Direct notices and result lists from sscwr.net with centralized OTR links on ssc.gov.in.',
+    subtitle_mr: 'sscwr.net व ssc.gov.in वरील अधिकृत सूचना, कट-ऑफ आणि अर्ज प्रक्रिया.',
+    href: '/ssc-recruitment-2026',
+    ctaText: 'Open SSC Hub ↗',
+    ctaText_mr: 'SSC हब पहा ↗',
+  },
+  {
+    id: 'wn-zp',
+    badge: 'ZP BHARTI 2026',
+    badge_mr: 'जिल्हा परिषद २०२६',
+    badgeClass: 'badgeGuide',
+    title: 'Maharashtra Zilla Parishad Bharti: Gramsevak, Arogya Sevak & Shikshak',
+    title_mr: 'महाराष्ट्र जिल्हा परिषद भरती २०२६: ग्रामसेवक, आरोग्य सेवक व शिक्षक भरती',
+    subtitle: 'Official Rural Development Department (RDD) government resolutions and 34 district council notices.',
+    subtitle_mr: 'ग्रामविकास विभाग (RDD) अधिकृत शासन निर्णय व ३४ जिल्हा परिषदांच्या ताज्या भरती सूचना.',
+    href: '/zilla-parishad-bharti-2026',
+    ctaText: 'Open ZP Hub ↗',
+    ctaText_mr: 'ZP हब पहा ↗',
+  },
+  {
+    id: 'wn-arogya',
+    badge: 'AROGYA VIBHAG',
+    badge_mr: 'आरोग्य विभाग २०२६',
+    badgeClass: 'badgeAi',
+    title: 'Arogya Vibhag & DMER Bharti: Staff Nurse & Medical Officer Walk-ins',
+    title_mr: 'आरोग्य विभाग व DMER भरती: स्टाफ नर्स, वैद्यकीय अधिकारी व थेट मुलाखती',
+    subtitle: 'Government Medical Colleges (GMC) doctor & nurse recruitments with direct official PDFs from dmer.maharashtra.gov.in.',
+    subtitle_mr: 'शासकीय वैद्यकीय महाविद्यालये (GMC) भरती, वॉक-इन मुलाखती आणि अधिकृत परिपत्रके.',
+    href: '/arogya-vibhag-bharti-2026',
+    ctaText: 'Open Health Hub ↗',
+    ctaText_mr: 'आरोग्य हब पहा ↗',
+  },
   {
     id: 'wn-mahatet',
     badge: 'MAHA TET 2026',
@@ -207,7 +281,7 @@ const NEW_TOOLS_ITEMS = [
     badgeClass: 'badgePyq',
     title: '1,284 Official MPSC Question Papers & Final Answer Keys (2009–2026)',
     title_mr: '१,२८४ अधिकृत MPSC प्रश्नपत्रिका व अंतिम उत्तरतालिका (२००९–२०२६)',
-    subtitle: 'Download & read Rajyaseva, Group B, Group C & PSI papers free in browser.',
+    subtitle: 'View & read Rajyaseva, Group B, Group C & PSI papers free in browser.',
     subtitle_mr: 'राज्यसेवा, गट ब व क चे अधिकृत पेपर व फायनल की एकाच ओळीत मोफत वाचा.',
     href: '/mpsc-pyq',
     ctaText: 'Open Papers ↗',
@@ -245,7 +319,7 @@ const SUITE_CARDS = [
     badge: `MPSC ${MPSC_ARCHIVE_YEARS_SPAN}`,
     title: 'MPSC Question Papers & Answer Keys',
     title_mr: 'MPSC मूळ प्रश्नपत्रिका व उत्तरतालिका',
-    desc: `${MPSC_TOTAL_QUESTION_PAPERS.toLocaleString('en-IN')} official MPSC question papers and validated final answer keys across ${MPSC_TOTAL_ARCHIVE_FOLDERS.toLocaleString('en-IN')}+ exams (${MPSC_ARCHIVE_YEARS_SPAN}). Read in-browser or download.`,
+    desc: `${MPSC_TOTAL_QUESTION_PAPERS.toLocaleString('en-IN')} official MPSC question papers and validated final answer keys across ${MPSC_TOTAL_ARCHIVE_FOLDERS.toLocaleString('en-IN')}+ exams (${MPSC_ARCHIVE_YEARS_SPAN}). View & read free in-browser.`,
     cta: `Browse ${MPSC_TOTAL_QUESTION_PAPERS.toLocaleString('en-IN')} MPSC Papers & Keys →`,
     cta_mr: `${MPSC_TOTAL_QUESTION_PAPERS.toLocaleString('mr-IN')} MPSC पेपर्स व कीज् पहा →`,
     href: '/mpsc-pyq',
@@ -342,15 +416,17 @@ const SUITE_CARDS = [
   },
 ]
 
-// ── 3. Popular Commissions (7 Commissions) ───────────────────
+// ── 3. Popular Commissions (9 Key Exam Boards & Hubs) ───────────────────
 const COMMISSIONS = [
   { name: 'MPSC Maharashtra', name_mr: 'MPSC महाराष्ट्र', meta: 'State Civil Services • 4,124+ Posts', icon: 'account_balance', href: '/jobs/org/mpsc' },
+  { name: 'Railway (RRB/RRC)', name_mr: 'रेल्वे भरती बोर्ड (RRB)', meta: 'ALP, Technician, NTPC • 32K+ Posts', icon: 'train', href: '/railway-recruitment-2026' },
+  { name: 'SSC Central / WR', name_mr: 'कर्मचारी निवड आयोग (SSC)', meta: 'CGL, CHSL, GD, MTS • 25K+ Posts', icon: 'description', href: '/ssc-recruitment-2026' },
+  { name: 'Zilla Parishad (ZP)', name_mr: 'जिल्हा परिषद भरती (RDD)', meta: 'Gramsevak, Arogya Sevak • 34 Districts', icon: 'agriculture', href: '/zilla-parishad-bharti-2026' },
+  { name: 'Arogya Vibhag (DMER)', name_mr: 'आरोग्य विभाग व वैद्यकीय शिक्षण', meta: 'Staff Nurse, Medical Officer • State Health', icon: 'health_and_safety', href: '/arogya-vibhag-bharti-2026' },
   { name: 'MSCE Pune (MAHA TET)', name_mr: 'शिक्षक पात्रता परीक्षा परिषद', meta: 'Teacher Eligibility • 44+ Sets & Keys', icon: 'school', href: '/mahatet-previous-year-papers' },
-  { name: 'UPSC New Delhi', name_mr: 'UPSC नवी दिल्ली', meta: 'Civil & Defense • 1,200+ Posts', icon: 'gavel', href: '/jobs/org/upsc' },
-  { name: 'Railway (RRB/RRC)', name_mr: 'रेल्वे भरती बोर्ड', meta: 'ALP, NTPC, Group D • 32K+ Posts', icon: 'train', href: '/jobs/org/rrb' },
-  { name: 'SSC New Delhi', name_mr: 'कर्मचारी निवड आयोग', meta: 'CGL, CHSL, GD, MTS • 25K+ Posts', icon: 'description', href: '/jobs/org/ssc' },
-  { name: 'Banking (IBPS/SBI)', name_mr: 'बँक भरती (IBPS/SBI)', meta: 'PO, Clerk, SO • 18,500+ Posts', icon: 'savings', href: '/jobs/org/banking' },
   { name: 'Maharashtra Police', name_mr: 'महाराष्ट्र पोलीस', meta: 'Constable, Driver • 3,521+ Posts', icon: 'local_police', href: '/jobs/org/police' },
+  { name: 'UPSC New Delhi', name_mr: 'UPSC नवी दिल्ली', meta: 'Civil & Defense • 1,200+ Posts', icon: 'gavel', href: '/jobs/org/upsc' },
+  { name: 'Banking (IBPS/SBI)', name_mr: 'बँक भरती (IBPS/SBI)', meta: 'PO, Clerk, SO • 18,500+ Posts', icon: 'savings', href: '/jobs/org/banking' },
 ]
 
 // ── 4. Latest Verified Openings by Region / Commission ────────
@@ -919,6 +995,18 @@ export default function HomePageView({
                 <span className={styles.popularHubLabel}>
                   {isMarathi ? 'लोकप्रिय:' : 'Popular:'}
                 </span>
+                <Link href="/railway-recruitment-2026" className={styles.popularPillOrange}>
+                  🚆 {isMarathi ? 'रेल्वे भरती २०२६' : 'Railway 2026'}
+                </Link>
+                <Link href="/ssc-recruitment-2026" className={styles.popularPillBlue}>
+                  🏛️ {isMarathi ? 'कर्मचारी निवड (SSC)' : 'SSC 2026'}
+                </Link>
+                <Link href="/zilla-parishad-bharti-2026" className={styles.popularPillGreen}>
+                  🌾 {isMarathi ? 'जिल्हा परिषद भरती' : 'ZP Bharti 2026'}
+                </Link>
+                <Link href="/arogya-vibhag-bharti-2026" className={styles.popularPillRust}>
+                  🏥 {isMarathi ? 'आरोग्य विभाग भरती' : 'Arogya Vibhag'}
+                </Link>
                 <Link href="/talathi-bharti-2026" className={styles.popularPillOrange}>
                   🌾 {isMarathi ? 'तलाठी भरती २०२६' : 'Talathi Bharti 2026'}
                 </Link>
@@ -1007,7 +1095,7 @@ export default function HomePageView({
                     displayUrgent.map(item => (
                       <div key={item.id} className={styles.urgentItem}>
                         <div className={styles.urgentItemTop}>
-                          <Link href={`/jobs/${item.slug}`} className={styles.urgentItemTitle}>
+                          <Link href={item.href || `/jobs/${item.slug}`} className={styles.urgentItemTitle}>
                             {isMarathi && item.title_mr ? item.title_mr : item.title}
                           </Link>
                           <span className={styles.closingTag}>{item.closingText}</span>
@@ -1018,7 +1106,7 @@ export default function HomePageView({
                           <strong>{item.vacancies}</strong>
                           <span className={styles.urgentCardSpacer}>
                             <Link
-                              href={`/jobs/${item.slug}`}
+                              href={item.href || `/jobs/${item.slug}`}
                               className={styles.applyLink}
                               aria-label={isMarathi ? `${item.title_mr || item.title} तपशील पहा` : `Apply for ${item.title}`}
                             >
@@ -1170,32 +1258,32 @@ export default function HomePageView({
 
       <div className="container">
 
-        {/* ── Popular Exam Verticals Quick Hub Bar ── */}
+        {/* ── Popular Exam Verticals & Top Paper Hubs Quick Bar ── */}
         <div className={styles.quickPillsBar}>
-          <span className={styles.quickPillTitle}>Popular Verticals:</span>
-          <Link href="/question-papers#mpsc" className={styles.quickPill} title="Official MPSC Question Papers & Keys">
-            <span className={styles.badgeText16}>📚</span>
-            <span>MPSC Question Papers</span>
-          </Link>
-          <Link href="/answer-keys" className={styles.quickPill} title="Official Exam Answer Keys">
-            <span className={styles.badgeText16}>🔑</span>
-            <span>Answer Keys Portal</span>
-          </Link>
-          <Link href="/current-affairs" className={styles.quickPill} title="Daily Current Affairs Digest">
-            <span className={styles.badgeText16}>📰</span>
-            <span>Daily Current Affairs</span>
-          </Link>
-          <Link href="/syllabus" className={styles.quickPill} title="Exam Syllabus 2026">
-            <span className={styles.badgeText16}>📖</span>
-            <span>Syllabus 2026</span>
-          </Link>
-          <Link href="/pyq" className={styles.quickPill} title="15-Year PYQ Practice Bank">
-            <span className={styles.badgeText16}>⏱️</span>
-            <span>15-Yr PYQ Bank</span>
-          </Link>
-          <Link href="/question-papers#maharashtra-direct" className={styles.quickPill} title="Maharashtra Police Bharti Papers">
+          <span className={styles.quickPillTitle}>Top Paper Hubs:</span>
+          <Link href="/police-bharti-question-papers" className={styles.quickPill} title="Maharashtra Police Bharti Question Papers & Answer Keys">
             <span className={styles.badgeText16}>👮</span>
             <span>Police Bharti Papers</span>
+          </Link>
+          <Link href="/mpsc/rajyaseva-previous-year-papers" className={styles.quickPill} title="MPSC Rajyaseva Previous Year Question Papers">
+            <span className={styles.badgeText16}>🏛️</span>
+            <span>Rajyaseva Papers</span>
+          </Link>
+          <Link href="/mpsc/group-b-previous-year-papers" className={styles.quickPill} title="MPSC Combined Group B (PSI/STI/ASO) Papers">
+            <span className={styles.badgeText16}>📚</span>
+            <span>MPSC Group B Papers</span>
+          </Link>
+          <Link href="/mpsc/group-c-previous-year-papers" className={styles.quickPill} title="MPSC Combined Group C (Clerk/Tax/Excise) Papers">
+            <span className={styles.badgeText16}>📄</span>
+            <span>MPSC Group C Papers</span>
+          </Link>
+          <Link href="/talathi-question-papers" className={styles.quickPill} title="Maharashtra Talathi Bharti TCS Pattern Papers">
+            <span className={styles.badgeText16}>🌾</span>
+            <span>Talathi Bharti Papers</span>
+          </Link>
+          <Link href="/mahatet-previous-year-papers" className={styles.quickPill} title="MAHA TET Previous Year Question Papers & Keys">
+            <span className={styles.badgeText16}>🎓</span>
+            <span>MAHA TET Papers</span>
           </Link>
           <Link href="/mock-tests" className={styles.quickPill} title="Free CBT Mock Tests">
             <span className={styles.badgeText16}>🎯</span>

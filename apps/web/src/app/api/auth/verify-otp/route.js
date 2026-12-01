@@ -45,9 +45,13 @@ async function handler(req) {
       return badRequest('Too many incorrect attempts. Please request a new OTP.')
     }
 
-    // --- Verify OTP hash ---
+    // --- Verify OTP hash (timing-safe comparison) ---
     const submittedHash = crypto.createHash('sha256').update(code).digest('hex')
-    if (submittedHash !== otpRecord.code) {
+    const submittedBuf = Buffer.from(submittedHash, 'utf8')
+    const storedBuf = Buffer.from(otpRecord.code, 'utf8')
+    const isMatch = submittedBuf.length === storedBuf.length && crypto.timingSafeEqual(submittedBuf, storedBuf)
+
+    if (!isMatch) {
       await pgQuery(
         `UPDATE otp_codes SET attempts = attempts + 1 WHERE id = $1`,
         [otpRecord.id]

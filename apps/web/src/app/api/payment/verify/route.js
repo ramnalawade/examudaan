@@ -28,14 +28,17 @@ const verifyHandler = withValidation(schemas.verifyPayment, async (req, ctx, cur
   } = req.validatedBody
 
   try {
-    // --- STEP 1: Verify Razorpay HMAC-SHA256 signature ---
+    // --- STEP 1: Verify Razorpay HMAC-SHA256 signature using timing-safe comparison ---
     const body     = `${razorpay_order_id}|${razorpay_payment_id}`
     const expected = crypto
       .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
       .update(body)
       .digest('hex')
 
-    if (expected !== razorpay_signature) {
+    const expectedBuf = Buffer.from(expected, 'utf8')
+    const signatureBuf = Buffer.from(razorpay_signature || '', 'utf8')
+
+    if (expectedBuf.length !== signatureBuf.length || !crypto.timingSafeEqual(expectedBuf, signatureBuf)) {
       console.warn('[verify-payment] Signature mismatch — possible fraud attempt')
       return badRequest('Payment signature verification failed')
     }

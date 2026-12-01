@@ -24,6 +24,7 @@ import { buildMpscSyllabusSlug } from '../lib/mpscTaxonomy.js'
 import mpscSyllabusCatalog from '../lib/mpscSyllabusCatalog.json'
 import mpscPyqArchiveManifest from '../lib/mpscPyqArchiveManifest.json'
 import { TOPIC_SLUG_PAIRS } from '../lib/mpscTopicSlugs.js'
+import { MAHARASHTRA_EXAM_HUBS } from '../lib/maharashtraExamHubsData.js'
 
 
 // Revalidate sitemap from database & RSS every 24 hours (86,400s)
@@ -53,9 +54,20 @@ const STATIC_PAGES = [
   { url: '/police-bharti-question-papers', priority: 0.95, changeFrequency: 'daily' },
   { url: '/talathi-question-papers', priority: 0.95, changeFrequency: 'daily' },
   { url: '/mahatet-previous-year-papers', priority: 0.95, changeFrequency: 'daily' },
+  { url: '/bombay-high-court-question-papers', priority: 0.95, changeFrequency: 'daily' },
   { url: '/police-bharti-hall-ticket-2026', priority: 0.95, changeFrequency: 'daily' },
   { url: '/talathi-bharti-apply-online', priority: 0.95, changeFrequency: 'daily' },
   { url: '/bmc-recruitment-2026', priority: 0.95, changeFrequency: 'daily' },
+  { url: '/railway-recruitment-2026', priority: 0.95, changeFrequency: 'daily' },
+  { url: '/railway-recruitment-2026/alp', priority: 0.94, changeFrequency: 'daily' },
+  { url: '/railway-recruitment-2026/technician', priority: 0.94, changeFrequency: 'daily' },
+  { url: '/railway-recruitment-2026/junior-engineer', priority: 0.94, changeFrequency: 'daily' },
+  { url: '/railway-recruitment-2026/ntpc', priority: 0.94, changeFrequency: 'daily' },
+  { url: '/railway-recruitment-2026/group-d', priority: 0.94, changeFrequency: 'daily' },
+  { url: '/railway-recruitment-2026/rpf', priority: 0.94, changeFrequency: 'daily' },
+  { url: '/ssc-recruitment-2026', priority: 0.95, changeFrequency: 'daily' },
+  { url: '/zilla-parishad-bharti-2026', priority: 0.95, changeFrequency: 'daily' },
+  { url: '/arogya-vibhag-bharti-2026', priority: 0.95, changeFrequency: 'daily' },
   { url: '/syllabus', priority: 0.92, changeFrequency: 'weekly' },
   { url: '/syllabus/maha-tet', priority: 0.95, changeFrequency: 'weekly' },
   { url: '/syllabus/mpsc', priority: 0.92, changeFrequency: 'weekly' },
@@ -306,19 +318,21 @@ export default async function sitemap() {
   // 6. Database Exam Notifications (Up to 45,000 published entries)
   let postEntries = []
   try {
-    const rows = await pgQuery(`
+    const rawRows = await pgQuery(`
       SELECT slug, notification_type, updated_at, apply_end_date
       FROM exam_notifications
       WHERE status = 'published'
-      ORDER BY published_at DESC NULLS LAST
+      ORDER BY id DESC
       LIMIT 45000
     `)
+    const rows = Array.isArray(rawRows) ? rawRows : (rawRows?.rows || [])
 
     postEntries = (rows || []).map(row => {
       const section = TYPE_TO_PATH[row.notification_type] || '/jobs'
       const recent = isRecent(row.apply_end_date)
+      const cleanSlug = (row.slug || '').replace(/\b([a-z0-9]+(?:-[a-z0-9]+){0,2})(?:-\1)+\b/gi, '$1')
       return {
-        url: `${BASE_URL}${section}/${row.slug}`,
+        url: `${BASE_URL}${section}/${cleanSlug}`,
         lastModified: row.updated_at ? new Date(row.updated_at).toISOString() : now,
         changeFrequency: recent ? 'daily' : 'weekly',
         priority: recent ? 0.85 : 0.60,
@@ -326,6 +340,25 @@ export default async function sitemap() {
     })
   } catch (err) {
     console.error('Sitemap DB query error:', err)
+  }
+
+  // 5j. Tier-2 & Tier-3 Maharashtra Exam Hubs & Year Pages (/maharashtra-papers/[examSlug]/[year])
+  const maharashtraHubEntries = []
+  for (const hub of MAHARASHTRA_EXAM_HUBS || []) {
+    maharashtraHubEntries.push({
+      url: `${BASE_URL}/maharashtra-papers/${hub.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: hub.tier === 'tier-2' ? 0.94 : 0.90,
+    })
+    for (const y of hub.years || []) {
+      maharashtraHubEntries.push({
+        url: `${BASE_URL}/maharashtra-papers/${hub.slug}/${y.year}`,
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.88,
+      })
+    }
   }
 
   const allEntries = [
@@ -342,6 +375,7 @@ export default async function sitemap() {
     ...mpscSyllabusEntries,
     ...mpscArchiveEntries,
     ...mpscConceptEntries,
+    ...maharashtraHubEntries,
     ...postEntries,
   ]
 

@@ -15,7 +15,7 @@
     "joi": "^17.13.4",
     "jsonwebtoken": "^9.0.2",
     "jssha": "^3.3.2",
-    "next": "^16.2.12",
+    "next": "^16.4.6",
     "pg": "^8.22.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
@@ -23,7 +23,7 @@
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.7",
     "eslint": "^10.8.0",
-    "eslint-config-next": "^16.2.12"
+    "eslint-config-next": "^16.4.6"
   },
   "engines": {
     "node": ">=20.0.0"

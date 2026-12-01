@@ -12,6 +12,7 @@ import styles from './officialPdfViewer.module.css'
 import { toSecureDocUrl } from '../lib/docObfuscate.js'
 import {
   trackAnswerKeyDownload,
+  trackPaperView,
   trackResultPdfView,
   trackOutboundLinkClick,
 } from '@/lib/analytics'
@@ -89,10 +90,19 @@ export default function OfficialPdfViewer({
     }
   }, [initialSelectedId, allDocuments])
 
-  // Reset loading state whenever active document URL changes
+  // Reset loading state whenever active document URL changes & log view_paper GA4 event
   useEffect(() => {
     setPdfLoading(true)
     setLoadingSlow(false)
+    if (activePaper?.url) {
+      trackPaperView({
+        exam_name: activePaper.title || activePaper.label || examName,
+        year: activePaper.year || '',
+        doc_type: activePaper.isAnswerKey ? 'answer_key' : 'question_paper',
+        paper_id: activePaper.id || '',
+        file_name: activePaper.url,
+      })
+    }
 
     // Fast automatic dismissal fallback:
     // Chromium/Edge/Firefox embedded PDF viewers (PDFium plugin) often do not emit standard DOM `load` events on the <iframe>.
@@ -190,6 +200,16 @@ export default function OfficialPdfViewer({
   // Handler to select document and notify parent
   function handleSelectDoc(docId, shouldScroll = false) {
     setSelectedId(docId)
+    const docObj = allDocuments.find(d => d.id === docId)
+    if (docObj) {
+      trackPaperView({
+        exam_name: docObj.title || docObj.label || examName,
+        year: docObj.year || '',
+        doc_type: docObj.isAnswerKey ? 'answer_key' : 'question_paper',
+        paper_id: docObj.id,
+        file_name: docObj.url || '',
+      })
+    }
     if (onSelectDoc) {
       onSelectDoc(docId)
     }
@@ -976,7 +996,7 @@ export default function OfficialPdfViewer({
               {title || `Complete Question Papers & Answer Keys Directory (${allDocuments.length} Documents)`}
             </h4>
             <span className={styles.directorySubtitle}>
-              {subtitle || 'Click any paper to instantly preview in the study canvas above or download for offline revision.'}
+              {subtitle || 'Click any paper to instantly view and study in the browser workspace above.'}
             </span>
           </div>
 

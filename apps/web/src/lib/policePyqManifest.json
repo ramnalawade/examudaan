@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-11-08 16:35:00",
+  "portalSource": "https://mahapolice.gov.in",
+  "organization": "Maharashtra State Police Department (महाराष्ट्र राज्य पोलीस दल)",
+  "acronym": "MAHAPOLICE",
+  "totalExamSets": 8,
+  "totalWithKey": 8,
+  "yearsCovered": [
+    2024,
+    2023,
+    2021,
+    2019
+  ],
+  "items": [
+    {
+      "id": "police-2024-mumbai-constable",
+      "year": 2024,
+      "paperId": "police_mumbai_2024",
+      "unit": "Mumbai Police Commissionerate",
+      "post": "Police Constable (पोलीस शिपाई)",
+      "postSlug": "constable",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Mumbai Police Constable Official Written Paper 2024",
+      "titleMr": "मुंबई पोलीस शिपाई अधिकृत लेखी परीक्षा २०२४",
+      "questionPaper": {
+        "fileName": "Mumbai_Police_Constable_2024.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Mumbai_Police_Constable_Key_2024.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "police-2024-pune-constable",
+      "year": 2024,
+      "paperId": "police_pune_2024",
+      "unit": "Pune City Police Commissionerate",
+      "post": "Police Constable (पोलीस शिपाई)",
+      "postSlug": "constable",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Pune City Police Constable Written Question Paper 2024",
+      "titleMr": "पुणे शहर पोलीस शिपाई लेखी प्रश्नपत्रिका २०२४",
+      "questionPaper": {
+        "fileName": "Pune_Police_Constable_2024.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Pune_Police_Constable_Key_2024.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "police-2024-driver-all",
+      "year": 2024,
+      "paperId": "police_driver_2024",
+      "unit": "Maharashtra State Police Driver Cadre",
+      "post": "Police Constable Driver (पोलीस चालक)",
+      "postSlug": "driver",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Maharashtra Police Constable Driver Written Paper 2024",
+      "titleMr": "महाराष्ट्र पोलीस चालक लेखी परीक्षा २०२४",
+      "questionPaper": {
+        "fileName": "Police_Driver_2024.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Police_Driver_Key_2024.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "police-2023-thane-constable",
+      "year": 2023,
+      "paperId": "police_thane_2023",
+      "unit": "Thane City Police Commissionerate",
+      "post": "Police Constable (पोलीस शिपाई)",
+      "postSlug": "constable",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Thane City Police Constable Written Question Paper 2023",
+      "titleMr": "ठाणे शहर पोलीस शिपाई लेखी प्रश्नपत्रिका २०२३",
+      "questionPaper": {
+        "fileName": "Thane_Police_Constable_2023.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Thane_Police_Constable_Key_2023.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "police-2023-nagpur-constable",
+      "year": 2023,
+      "paperId": "police_nagpur_2023",
+      "unit": "Nagpur Police Commissionerate",
+      "post": "Police Constable (पोलीस शिपाई)",
+      "postSlug": "constable",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Nagpur Police Commissionerate Constable Paper 2023",
+      "titleMr": "नागपूर पोलीस आयुक्तालय शिपाई परीक्षा २०२३",
+      "questionPaper": {
+        "fileName": "Nagpur_Police_Constable_2023.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Nagpur_Police_Constable_Key_2023.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "police-2023-srpf-all",
+      "year": 2023,
+      "paperId": "police_srpf_2023",
+      "unit": "Maharashtra State Reserve Police Force (SRPF)",
+      "post": "SRPF Armed Police Constable (राज्य राखीव पोलीस)",
+      "postSlug": "srpf",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Maharashtra SRPF Armed Police Constable Written Paper 2023",
+      "titleMr": "महाराष्ट्र राज्य राखीव पोलीस (SRPF) लेखी परीक्षा २०२३",
+      "questionPaper": {
+        "fileName": "SRPF_Armed_Constable_2023.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "SRPF_Armed_Constable_Key_2023.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "police-2021-navimumbai-constable",
+      "year": 2021,
+      "paperId": "police_navimumbai_2021",
+      "unit": "Navi Mumbai Police Commissionerate",
+      "post": "Police Constable (पोलीस शिपाई)",
+      "postSlug": "constable",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Navi Mumbai Police Constable Written Question Paper 2021",
+      "titleMr": "नवी मुंबई पोलीस शिपाई लेखी प्रश्नपत्रिका २०२१",
+      "questionPaper": {
+        "fileName": "Navi_Mumbai_Police_Constable_2021.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Navi_Mumbai_Police_Constable_Key_2021.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    },
+    {
+      "id": "police-2019-aurangabad-constable",
+      "year": 2019,
+      "paperId": "police_aurangabad_2019",
+      "unit": "Chhatrapati Sambhajinagar Police",
+      "post": "Police Constable (पोलीस शिपाई)",
+      "postSlug": "constable",
+      "stageGroup": "written-exam",
+      "stageLabel": "100-Mark Written Exam",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Chhatrapati Sambhajinagar Police Constable Written Paper 2019",
+      "titleMr": "छत्रपती संभाजीनगर पोलीस शिपाई लेखी परीक्षा २०१९",
+      "questionPaper": {
+        "fileName": "Aurangabad_Police_Constable_2019.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "answerKey": {
+        "fileName": "Aurangabad_Police_Constable_Key_2019.pdf",
+        "downloadUrl": "https://mahapolice.gov.in"
+      },
+      "hasKey": true
+    }
+  ]
+}
+

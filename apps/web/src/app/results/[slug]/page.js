@@ -10,6 +10,7 @@ import { permanentRedirect } from 'next/navigation'
 import DetailBreadcrumb from '../../../components/DetailBreadcrumb'
 import JobDetailTitle from '../../../components/JobDetailTitle'
 import ResultActionButtons from '../../../components/ResultActionButtons'
+import ExamStudyHubCard from '../../../components/ExamStudyHubCard'
 import { ResultCheckSteps } from '../../../components/DetailActionSteps'
 import { T } from '../../../context/LanguageContext'
 import { query, queryOne } from '../../../lib/pgdb'
@@ -448,6 +449,14 @@ export default async function ResultDetailPage({ params }) {
                 </div>
               </section>
             )}
+
+            {/* Universal Study & Career Progression Hub */}
+            <ExamStudyHubCard
+              examTitle={en.title}
+              orgAcronym={en.org_acronym}
+              examSlug={en.slug}
+              sourceType="result"
+            />
 
             {/* Disclaimer */}
             <div style={{ background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: 12, padding: '14px 18px', display: 'flex', gap: 10, alignItems: 'flex-start' }}>

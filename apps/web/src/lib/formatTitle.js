@@ -99,8 +99,19 @@ function formatWord(word, isFirstWord = false, isLastWord = false) {
  */
 export function formatTitle(str) {
   if (!str || typeof str !== 'string') return ''
-  const trimmed = str.trim()
+  let trimmed = str.trim()
   if (!trimmed) return ''
+
+  // Clean out common scraped government portal button / boilerplate artifacts
+  trimmed = trimmed
+    .replace(/^Click\s*Here\s*(to\s*)?(View\s*and\s*Download|View|Download)?\s*(Notice\s*(for)?)?/i, '')
+    .replace(/^(Notice\s*Regarding|Notice\s*for)\s*/i, '')
+    .replace(/\s*\|\s*ExamUdaan.*$/i, '')
+    .trim()
+
+  // Clean leading colons or hyphens left by stripped prefixes
+  trimmed = trimmed.replace(/^[:\s-]+/, '').trim()
+  if (!trimmed) return str.trim()
 
   // If entirely Devanagari with no latin words, return trimmed directly
   if (DEVANAGARI_REGEX.test(trimmed) && !/[a-zA-Z]/.test(trimmed)) {

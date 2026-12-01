@@ -245,7 +245,7 @@ export default async function SubjectPyqPage({ params }) {
                   textDecoration: 'none'
                 }}
               >
-                📄 Download Official PDF Papers
+                📄 View Official Question Papers
               </Link>
               <Link
                 href="/mock-tests"

@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-11-08 16:30:00",
+  "portalSource": "https://bombayhighcourt.gov.in/bhc/",
+  "organization": "High Court of Judicature at Bombay (मुंबई उच्च न्यायालय)",
+  "acronym": "BOMBAYHC",
+  "totalExamSets": 8,
+  "totalWithKey": 8,
+  "yearsCovered": [
+    2024,
+    2022,
+    2019,
+    2018
+  ],
+  "postsCovered": [
+    "Junior Clerk (कनिष्ठ लिपिक)",
+    "Peon / Hamal (शिपाई / हमाल)",
+    "Stenographer Grade 3 (लघुलेखक)"
+  ],
+  "items": [
+    {
+      "id": "bhc-2024-clerk-screening",
+      "year": 2024,
+      "paperId": "bhc_clerk_2024",
+      "post": "Junior Clerk (कनिष्ठ लिपिक)",
+      "postSlug": "junior-clerk",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Bombay High Court Junior Clerk Screening Test 2024 (TCS Pattern)",
+      "titleMr": "मुंबई उच्च न्यायालय कनिष्ठ लिपिक चाळणी परीक्षा २०२४ (TCS पॅटर्न)",
+      "maxMarks": 90,
+      "duration": "90 Mins",
+      "questionsCount": 90,
+      "pattern": "Objective MCQ (General Knowledge, English, Marathi, Computer Knowledge)",
+      "questionPaper": {
+        "fileName": "BHC_Junior_Clerk_Screening_Test_2024.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Junior_Clerk_Final_Answer_Key_2024.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Junior Clerk"
+    },
+    {
+      "id": "bhc-2024-peon-screening",
+      "year": 2024,
+      "paperId": "bhc_peon_2024",
+      "post": "Peon / Hamal (शिपाई / हमाल)",
+      "postSlug": "peon-hamal",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Bombay High Court Peon & Hamal Screening Test 2024",
+      "titleMr": "मुंबई उच्च न्यायालय शिपाई व हमाल चाळणी परीक्षा २०२४",
+      "maxMarks": 30,
+      "duration": "30 Mins",
+      "questionsCount": 30,
+      "pattern": "Objective MCQ (General Knowledge, Civics, Marathi Language)",
+      "questionPaper": {
+        "fileName": "BHC_Peon_Hamal_Screening_Test_2024.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Peon_Hamal_Final_Answer_Key_2024.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Peon"
+    },
+    {
+      "id": "bhc-2022-clerk-screening",
+      "year": 2022,
+      "paperId": "bhc_clerk_2022",
+      "post": "Junior Clerk (कनिष्ठ लिपिक)",
+      "postSlug": "junior-clerk",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Bombay High Court Clerk Screening Test 2022",
+      "titleMr": "मुंबई उच्च न्यायालय लिपिक चाळणी परीक्षा २०२२",
+      "maxMarks": 90,
+      "duration": "90 Mins",
+      "questionsCount": 90,
+      "pattern": "Objective MCQ (GK, English, Marathi, Intelligence & Computer Basics)",
+      "questionPaper": {
+        "fileName": "BHC_Clerk_Screening_2022.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Clerk_Final_Key_2022.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Clerk"
+    },
+    {
+      "id": "bhc-2022-peon-screening",
+      "year": 2022,
+      "paperId": "bhc_peon_2022",
+      "post": "Peon / Hamal (शिपाई / हमाल)",
+      "postSlug": "peon-hamal",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Bombay High Court Peon / Hamal Screening Test 2022",
+      "titleMr": "मुंबई उच्च न्यायालय शिपाई / हमाल चाळणी परीक्षा २०२२",
+      "maxMarks": 30,
+      "duration": "30 Mins",
+      "questionsCount": 30,
+      "pattern": "Objective MCQ (General Knowledge, Civics & Marathi)",
+      "questionPaper": {
+        "fileName": "BHC_Peon_Screening_2022.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Peon_Final_Key_2022.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Peon"
+    },
+    {
+      "id": "bhc-2019-clerk-screening",
+      "year": 2019,
+      "paperId": "bhc_clerk_2019",
+      "post": "Junior Clerk (कनिष्ठ लिपिक)",
+      "postSlug": "junior-clerk",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Bombay High Court Junior Clerk Official Screening Paper 2019",
+      "titleMr": "मुंबई उच्च न्यायालय कनिष्ठ लिपिक अधिकृत चाळणी पेपर २०१९",
+      "maxMarks": 90,
+      "duration": "90 Mins",
+      "questionsCount": 90,
+      "pattern": "Objective MCQ (GK, English, Marathi, Intelligence, Computer)",
+      "questionPaper": {
+        "fileName": "BHC_Junior_Clerk_2019.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Junior_Clerk_2019_Key.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Clerk"
+    },
+    {
+      "id": "bhc-2019-peon-screening",
+      "year": 2019,
+      "paperId": "bhc_peon_2019",
+      "post": "Peon / Hamal (शिपाई / हमाल)",
+      "postSlug": "peon-hamal",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Bombay High Court Peon Screening Paper 2019",
+      "titleMr": "मुंबई उच्च न्यायालय शिपाई अधिकृत चाळणी पेपर २०१९",
+      "maxMarks": 30,
+      "duration": "30 Mins",
+      "questionsCount": 30,
+      "pattern": "Objective MCQ (General Knowledge & Basic Civics)",
+      "questionPaper": {
+        "fileName": "BHC_Peon_2019.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Peon_2019_Key.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Peon"
+    },
+    {
+      "id": "bhc-2018-clerk-screening",
+      "year": 2018,
+      "paperId": "bhc_clerk_2018",
+      "post": "Junior Clerk (कनिष्ठ लिपिक)",
+      "postSlug": "junior-clerk",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi & English",
+      "mediumMr": "मराठी व इंग्रजी माध्यम",
+      "title": "Bombay High Court Junior Clerk Screening Paper 2018",
+      "titleMr": "मुंबई उच्च न्यायालय कनिष्ठ लिपिक चाळणी पेपर २०१८",
+      "maxMarks": 90,
+      "duration": "90 Mins",
+      "questionsCount": 90,
+      "pattern": "Objective MCQ (GK, English, Marathi, Intelligence, Computer)",
+      "questionPaper": {
+        "fileName": "BHC_Junior_Clerk_2018.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Junior_Clerk_2018_Key.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Clerk"
+    },
+    {
+      "id": "bhc-2018-peon-screening",
+      "year": 2018,
+      "paperId": "bhc_peon_2018",
+      "post": "Peon / Hamal (शिपाई / हमाल)",
+      "postSlug": "peon-hamal",
+      "stageGroup": "screening-test",
+      "stageLabel": "Screening Test (चाळणी परीक्षा)",
+      "medium": "Marathi",
+      "mediumMr": "मराठी माध्यम",
+      "title": "Bombay High Court Peon Screening Paper 2018",
+      "titleMr": "मुंबई उच्च न्यायालय शिपाई चाळणी पेपर २०१८",
+      "maxMarks": 30,
+      "duration": "30 Mins",
+      "questionsCount": 30,
+      "pattern": "Objective MCQ (General Knowledge, Civics)",
+      "questionPaper": {
+        "fileName": "BHC_Peon_2018.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "answerKey": {
+        "fileName": "BHC_Peon_2018_Key.pdf",
+        "downloadUrl": "https://bombayhighcourt.gov.in/bhc/",
+        "hasLocalPdf": false,
+        "externalPortalUrl": "https://bombayhighcourt.gov.in/bhc/"
+      },
+      "hasKey": true,
+      "dbExamFilter": "BHC Peon"
+    }
+  ]
+}
+

@@ -132,15 +132,32 @@ export function resolveTruePostName(en, posts = []) {
       .replace(/^(Walk[\s-]*in(\/Zoom)?\s*(Interview)?\s*(for)?\s*(the\s*post\s*of)?\s*)/i, '')
       .replace(/^Recruitment\s*(for\s*(the\s*post\s*of)?)?/i, '')
       .replace(/^Advertisement\s*(for)?/i, '')
+      .replace(/^Click\s*Here\s*(to\s*)?(View\s*and\s*Download|View|Download)?\s*(Notice\s*(for)?)?/i, '')
+      .replace(/^(Notice\s*Regarding|Notice\s*for)\s*/i, '')
       .replace(/\s*\(on\s*contract\s*basis\)/i, '')
       .replace(/\s*\(Contractual\)/i, '')
       .trim()
+
+    // Detect CEN notifications e.g. "RRB Mumbai Cen 04/2024: Click Here to View Notice for Appeal for Re-Medical Examination"
+    const cenMatch = clean.match(/CEN\s*([\d/]+)[:\s-]*(.*)/i)
+    if (cenMatch) {
+      const cenNo = cenMatch[1]
+      let sub = (cenMatch[2] || '')
+        .replace(/^Click\s*Here\s*(to\s*)?(View\s*and\s*Download|View|Download)?\s*(Notice\s*(for)?)?/i, '')
+        .replace(/^(Notice\s*Regarding|Notice\s*for)\s*/i, '')
+        .trim()
+      if (sub.length > 25) {
+        sub = sub.slice(0, 25).trim()
+      }
+      return sub ? `CEN ${cenNo} ${sub}` : `CEN ${cenNo} Notice`
+    }
 
     const splitRole = clean.split(/\s+(?:at|in|under)\s+/i)
     if (splitRole[0] && splitRole[0].length <= 40) {
       clean = splitRole[0].trim()
     }
     if (clean.length <= 42) return clean
+    return clean.slice(0, 42).trim()
   }
   return null
 }

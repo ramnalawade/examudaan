@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { permanentRedirect } from 'next/navigation'
 import DetailBreadcrumb from '../../../components/DetailBreadcrumb'
 import JobDetailTitle from '../../../components/JobDetailTitle'
+import ExamStudyHubCard from '../../../components/ExamStudyHubCard'
 import { AdmitCardDownloadSteps, AdmitCardDocsToCarry } from '../../../components/DetailActionSteps'
 import { T } from '../../../context/LanguageContext'
 import { query, queryOne } from '../../../lib/pgdb'
@@ -506,6 +507,14 @@ export default async function AdmitCardDetailPage({ params }) {
                 </div>
               </section>
             )}
+
+            {/* Universal Study & Practice Hub */}
+            <ExamStudyHubCard
+              examTitle={en.title}
+              orgAcronym={en.org_acronym}
+              examSlug={en.slug}
+              sourceType="admit_card"
+            />
 
             {/* Disclaimer */}
             <div style={{ background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: 12, padding: '14px 18px', display: 'flex', gap: 10, alignItems: 'flex-start' }}>

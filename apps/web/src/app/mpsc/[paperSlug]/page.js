@@ -53,8 +53,8 @@ export async function generateMetadata({ params }) {
   const cadreEntry = Object.values(manifest.cadres || {}).find(c => c.slug === paperSlug)
 
   if (cadreEntry) {
-    const title = `MPSC ${cadreEntry.nameEn} Previous Year Papers (2009-2026) PDF | ExamUdaan`
-    const description = `${cadreEntry.description} Download official prelims & mains question papers with answer keys.`
+    const title = `MPSC ${cadreEntry.nameEn} Previous Year Papers (${cadreEntry.nameMr}) 2009-2026 | ExamUdaan`
+    const description = `${cadreEntry.description} View official prelims & mains question papers with verified answer keys directly in browser.`
     return {
       title: { absolute: title },
       description,

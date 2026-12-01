@@ -8,6 +8,7 @@ import Link from 'next/link'
 import mpscLocalPapers from '@/lib/mpscLocalPapers.json'
 import mpscPairedExams from '@/lib/mpscPairedExams.json'
 import { MPSC_TOTAL_QUESTION_PAPERS, MPSC_ARCHIVE_YEARS_SPAN } from '@/lib/platformStats'
+import { MAHARASHTRA_EXAM_HUBS } from '@/lib/maharashtraExamHubsData'
 import styles from './questionPapers.module.css'
 
 export const metadata = {
@@ -109,15 +110,58 @@ const EXAM_GROUPS = [
         isCurating: false
       },
       {
+        name: 'Bombay High Court (Junior Clerk & Peon)',
+        slug: 'bombay-high-court',
+        count: 'Screening & Typing Tests',
+        pyqSubject: 'english',
+        targetUrl: '/bombay-high-court-question-papers',
+        badgeStatus: 'Official Sets & Final Keys',
+        isCurating: false
+      },
+      {
+        name: 'Maharashtra State Excise (Jawan / Steno)',
+        slug: 'excise-maha',
+        count: 'TCS & Group C Sets',
+        pyqSubject: 'marathi',
+        targetUrl: '/maharashtra-papers/state-excise-jawan-previous-year-papers',
+        badgeStatus: 'Active Recruitment & Papers',
+        isCurating: false
+      },
+      {
+        name: 'Maharashtra Charity Commissioner (Clerk / Peon)',
+        slug: 'charity-maha',
+        count: 'Commissionerate Sets',
+        pyqSubject: 'reasoning',
+        targetUrl: '/bombay-high-court-question-papers',
+        badgeStatus: 'Recruitment & Blueprint',
+        isCurating: false
+      },
+      {
         name: 'Maharashtra ZP Bharti (Gram Sevak / Arogya)',
         slug: 'maharashtra-zp',
         count: 'Gram Sevak & Arogya',
-        pyqSubject: 'geography',
-        targetUrl: '/syllabus/maharashtra-zp',
-        badgeStatus: 'Archiving Official Sets',
-        isCurating: true
+        pyqSubject: 'polity',
+        targetUrl: '/maharashtra-papers/gram-sevak-previous-year-papers',
+        badgeStatus: 'Papers, Key & Mock Ready',
+        isCurating: false
       },
     ]
+  },
+  {
+    id: 'maharashtra-specialized',
+    title: 'Maharashtra Department & PSU Paper Hubs (Tier 2 & 3)',
+    titleMr: 'महाराष्ट्र वनरक्षक, ग्रामसेवक, आरोग्य, महावितरण व इतर प्रश्नपत्रिका',
+    badge: 'State Cadres',
+    colorClass: styles.badgeOrange,
+    exams: MAHARASHTRA_EXAM_HUBS.map(hub => ({
+      name: `${hub.shortName} (${hub.years?.[0]?.year || '2024'} Papers & Key)`,
+      slug: hub.slug,
+      count: `${hub.years?.length || 1}+ Year Cycles`,
+      pyqSubject: hub.pyqSubjectSlug || 'marathi',
+      targetUrl: `/maharashtra-papers/${hub.slug}`,
+      badgeStatus: hub.tier === 'tier-2' ? 'Papers, Weightage & Mock' : 'Official Hub & Key',
+      isCurating: false,
+    })),
   },
   {
     id: 'central-exams',

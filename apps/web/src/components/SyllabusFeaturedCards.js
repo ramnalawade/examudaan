@@ -19,7 +19,7 @@ const FEATURED_EXAMS = [
     badges: ['9 Official Papers', 'All Keys', 'Marathi & Eng'],
     buttonLabel: 'Explore Syllabus →',
     downloadUrl: '/api/mpsc-pdf/doc_876988be_98af8b85_179ad4fa',
-    downloadTitle: 'Download Official Rajyaseva Syllabus PDF'
+    downloadTitle: 'View Official Rajyaseva Syllabus PDF'
   },
   {
     slug: 'maharashtra-talathi',
@@ -61,7 +61,7 @@ const FEATURED_EXAMS = [
     badges: ['Official GR PDF', 'Pedagogy Blueprint', 'Bilingual'],
     buttonLabel: 'View TET Syllabus →',
     downloadUrl: '/downloads/mahatet/syllabus/MAHATET_Syllabus.pdf',
-    downloadTitle: 'Download Official MAHA TET Syllabus PDF'
+    downloadTitle: 'View Official MAHA TET Syllabus PDF'
   },
   {
     slug: 'upsc-cse',

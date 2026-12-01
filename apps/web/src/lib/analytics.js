@@ -33,6 +33,20 @@ export function sendEvent(eventName, params = {}) {
   } catch (err) {
     // Non-blocking error handling
   }
+
+  // 3. Tag Microsoft Clarity session recording & heatmaps
+  try {
+    if (typeof window.clarity === 'function') {
+      window.clarity('event', eventName)
+      if (params.exam_name) window.clarity('set', 'exam_name', String(params.exam_name))
+      if (params.test_id) window.clarity('set', 'test_id', String(params.test_id))
+      if (params.percentage !== undefined) window.clarity('set', 'score_pct', String(params.percentage))
+      if (params.score !== undefined) window.clarity('set', 'score', String(params.score))
+      if (params.source) window.clarity('set', 'event_source', String(params.source))
+    }
+  } catch (err) {
+    // Non-blocking error handling
+  }
 }
 
 // ── 🚨 Priority 1: Core Conversion & Key Events ─────────────────
@@ -108,13 +122,27 @@ export function trackJobApplyClick({ job_title = '', organization = '', job_id =
 }
 
 /**
- * 6. Answer Key / PDF Download (Key Event)
- * Fires when user clicks to download answer key, PYQ paper, or notification PDF
+ * 6. Answer Key / PDF View & Access (Key Event)
+ * Fires when user views or opens an answer key, PYQ paper, or notification PDF in browser
  */
 export function trackAnswerKeyDownload({ exam_name = '', year = '', file_name = '' } = {}) {
   sendEvent('answer_key_download', {
     exam_name: String(exam_name || '').trim(),
     year: String(year || '').trim(),
+    file_name: String(file_name || '').trim(),
+  })
+}
+
+/**
+ * 6b. In-Browser Paper / Key View (Key Event)
+ * Fires when user opens or switches to a question paper or answer key in the browser workspace
+ */
+export function trackPaperView({ exam_name = '', year = '', doc_type = 'question_paper', paper_id = '', file_name = '' } = {}) {
+  sendEvent('view_paper', {
+    exam_name: String(exam_name || '').trim(),
+    year: String(year || '').trim(),
+    doc_type: String(doc_type || 'question_paper').trim(),
+    paper_id: String(paper_id || '').trim(),
     file_name: String(file_name || '').trim(),
   })
 }
@@ -347,8 +375,38 @@ export function trackCtaClick(buttonName, destinationUrl, buttonLocation = 'gene
 }
 
 /**
- * Social / Community click
+ * Sign-in recommendation shown (Retention tracking)
  */
+export function trackSignInRecommendationShown({ source = 'test_result', exam_name = '' } = {}) {
+  sendEvent('sign_in_recommendation_shown', {
+    source: String(source).trim(),
+    exam_name: String(exam_name).trim(),
+  })
+}
+
+/**
+ * Sign-in recommendation clicked
+ */
+export function trackSignInRecommendationClick({ source = 'test_result', exam_name = '', destination = '/login' } = {}) {
+  sendEvent('sign_in_recommendation_click', {
+    source: String(source).trim(),
+    exam_name: String(exam_name).trim(),
+    destination: String(destination).trim(),
+  })
+}
+
+/**
+ * Next action clicked after test completion
+ */
+export function trackNextActionClick({ action_type = '', destination = '', test_id = '', section = '' } = {}) {
+  sendEvent('next_action_click', {
+    action_type: String(action_type).trim(),
+    destination: String(destination).trim(),
+    test_id: String(test_id).trim(),
+    section: String(section).trim(),
+  })
+}
+
 export function trackSocialCommunity(platformName, pageUrl = '', buttonLocation = 'general') {
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : ''
   const payload = {

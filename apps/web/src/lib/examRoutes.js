@@ -90,7 +90,54 @@ export function getExamUseCaseRoute(useCase) {
     return '/syllabus/rrb-ntpc'
   }
 
-  // 10. Maharashtra Police Bharti
+  // 10. Bombay High Court
+  if (
+    text.includes('bombay high court') ||
+    text.includes('bhc') ||
+    text.includes('high court clerk')
+  ) {
+    return '/syllabus/bombay-high-court-clerk-peon'
+  }
+
+  // 10b. MahaTransco & MahaGenco
+  if (
+    text.includes('mahatransco') ||
+    text.includes('mahagenco') ||
+    text.includes('महापारेषण') ||
+    text.includes('महानिर्मिती')
+  ) {
+    return '/syllabus/mahatransco-ldc-udc'
+  }
+
+  // 10c. Directorate of Town Planning (DTP)
+  if (
+    text.includes('dtp') ||
+    text.includes('rachana sahayak') ||
+    text.includes('town planning') ||
+    text.includes('रचना सहाय्यक')
+  ) {
+    return '/syllabus/dtp-tpa-rachana-sahayak'
+  }
+
+  // 10d. TRTI CET
+  if (
+    text.includes('trti') ||
+    text.includes('टीआरटीआय')
+  ) {
+    return '/syllabus/trti-cet'
+  }
+
+  // 10e. WCD Mukhya Sevika
+  if (
+    text.includes('mukhya sevika') ||
+    text.includes('मुख्य सेविका') ||
+    text.includes('anganwadi supervisor') ||
+    text.includes('पर्यवेक्षिका')
+  ) {
+    return '/syllabus/wcd-mukhya-sevika'
+  }
+
+  // 10f. Maharashtra Police Bharti
   if (
     text.includes('police') ||
     text.includes('constable') ||

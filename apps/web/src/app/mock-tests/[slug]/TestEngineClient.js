@@ -12,8 +12,11 @@ import {
   trackMockTestView,
   trackMockTestSectionStart,
   trackMockTestAnswerReview,
+  trackSignInRecommendationShown,
+  trackSignInRecommendationClick,
+  trackNextActionClick,
 } from '@/lib/analytics'
-import { getSyllabusForMockTest } from '@/lib/syllabusData'
+import { getSyllabusForMockTest, getPyqArchiveForSlug } from '@/lib/syllabusData'
 import MpscFeedbackModal from '@/components/MpscFeedbackModal'
 import { recordTestAttempt } from '@/lib/prepVault'
 import styles from './testEngine.module.css'
@@ -51,6 +54,7 @@ export default function TestEngineClient({ test }) {
   const [timeLeft, setTimeLeft] = useState((test?.durationMinutes || 60) * 60)
   const [paletteFilter, setPaletteFilter] = useState('all') // 'all' | section.id
   const matchedSyllabus = useMemo(() => getSyllabusForMockTest(test), [test])
+  const pyqArchiveUrl = useMemo(() => getPyqArchiveForSlug(test?.slug), [test?.slug])
   const [result, setResult] = useState(null) // evaluation result metrics
   const [feedbackModalOpen, setFeedbackModalOpen] = useState(false)
 
@@ -79,6 +83,16 @@ export default function TestEngineClient({ test }) {
       }
     }
   }, [phase, test])
+
+  // Track Sign-in recommendation shown on result scorecard
+  useEffect(() => {
+    if (phase === 'submitted' && test?.title) {
+      trackSignInRecommendationShown({
+        source: 'mock_test_result',
+        exam_name: test.title,
+      })
+    }
+  }, [phase, test?.title])
 
   // Track mock test page view on mount
   useEffect(() => {
@@ -582,45 +596,321 @@ export default function TestEngineClient({ test }) {
               </div>
             </div>
 
-            {/* ── Personalized Preparation Roadmap & Save Scorecard ── */}
-            <div className={styles.roadmapLeadCard}>
-              <div className={styles.roadmapLeadHeader}>
-                <div className={styles.roadmapLeadBadge}>
-                  <span className="material-symbols-outlined">psychology</span>
-                  <span>Free Personalized AI Exam Engine</span>
+            {/* ── 1. Section-wise Performance Breakdown & Weak Topic Action ── */}
+            {result.sectionStats && result.sectionStats.length > 0 && (
+              <div className={styles.sectionBreakdownCard}>
+                <div className={styles.sectionBreakdownHeader}>
+                  <h3 className={styles.sectionBreakdownTitle}>
+                    📊 Section-wise Score, Accuracy &amp; Practice Action
+                  </h3>
+                  <div className={styles.sectionBreakdownLegend}>
+                    <span className={styles.secLegendStrong}>≥70% Strong</span>
+                    <span className={styles.secLegendMid}>45-69% Needs Practice</span>
+                    <span className={styles.secLegendLow}>&lt;45% Critical Weakness</span>
+                  </div>
                 </div>
-                <h3 className={styles.roadmapLeadTitle}>
-                  {hasSavedLead
-                    ? '🎯 Your Personalized Preparation Blueprint'
-                    : 'Unlock Your Personalized Exam Roadmap & Save Scorecard'}
-                </h3>
-                <p className={styles.roadmapLeadDesc}>
-                  {hasSavedLead
-                    ? `Based on your ${result.percent}% score in ${test.title}, here are your diagnostic weak areas, targeted syllabus links, matching live jobs, and curated AI tools.`
-                    : 'Save this scorecard to your phone to diagnose your weak subjects, track your rank progress across tests, and get curated syllabus, job alerts, and AI tools tailored to your exam.'}
-                </p>
+                <table className={styles.sectionScoreTable}>
+                  <thead>
+                    <tr>
+                      <th>Section</th>
+                      <th>Total Qs</th>
+                      <th>Attempted</th>
+                      <th>Correct</th>
+                      <th>Wrong</th>
+                      <th>Marks</th>
+                      <th>Accuracy</th>
+                      <th>Practice Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.sectionStats.map((s, idx) => (
+                      <tr key={idx}>
+                        <td className={styles.secName}>{s.name}</td>
+                        <td>{s.total}</td>
+                        <td>{s.attempted}</td>
+                        <td className={styles.secCorrect}>{s.correct}</td>
+                        <td className={styles.secWrong}>{s.wrong}</td>
+                        <td className={styles.secEarned}>{s.earned}/{s.maxMarks}</td>
+                        <td>
+                          <span className={`${styles.secAccuracyBadge} ${s.accuracy >= 70 ? styles.secAccuracyHigh : s.accuracy >= 45 ? styles.secAccuracyMid : styles.secAccuracyLow}`}>
+                            {s.accuracy}%
+                          </span>
+                        </td>
+                        <td>
+                          <Link
+                            href={getSectionPracticeUrl(s)}
+                            className={styles.secPracticeBtn}
+                            onClick={() => trackNextActionClick({
+                              action_type: 'practice_section_pyq',
+                              destination: getSectionPracticeUrl(s),
+                              test_id: test.slug,
+                              section: s.name,
+                            })}
+                          >
+                            <span>🎯 सराव करा (Practice)</span>
+                            <span className={`material-symbols-outlined ${styles.secPracticeArrow}`}>arrow_forward</span>
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
 
-                <div className={styles.roadmapValuePills}>
-                  <span className={styles.roadmapValuePillItem}>
-                    <span className="material-symbols-outlined">menu_book</span>
-                    <span>Targeted Weak-Topic Syllabus &amp; PYQs</span>
+            {/* ── 2. Where ExamUdaan Helps You Score Higher (Next Action Center) ── */}
+            <div className={styles.nextStepsHub} id="next-steps-action-center">
+              <div className={styles.nextStepsHeader}>
+                <div className={styles.nextStepsBadge}>
+                  <span className="material-symbols-outlined">psychology</span>
+                  <span>ExamUdaan Score Booster Engine</span>
+                </div>
+                <h3 className={styles.nextStepsTitle}>
+                  🎯 Where ExamUdaan Helps You Score Higher in {test.title}
+                </h3>
+                <p className={styles.nextStepsSubtitle}>
+                  Based on your {result.percent}% score and diagnostic analysis, here are your fastest paths to boost your score:
+                </p>
+              </div>
+
+              <div className={styles.nextStepsGrid}>
+                {/* Action Card 1: Weak Subject PYQs */}
+                <Link
+                  href={getSectionPracticeUrl(result.sectionStats?.find(s => s.accuracy < 65) || result.sectionStats?.[0])}
+                  className={styles.nextStepCard}
+                  onClick={() => trackNextActionClick({
+                    action_type: 'practice_weak_topic',
+                    destination: getSectionPracticeUrl(result.sectionStats?.find(s => s.accuracy < 65) || result.sectionStats?.[0]),
+                    test_id: test.slug,
+                  })}
+                >
+                  <div className={styles.nextStepCardTop}>
+                    <span className={`material-symbols-outlined ${styles.nextStepCardIcon}`}>bolt</span>
+                    <div className={styles.nextStepCardContent}>
+                      <h4 className={styles.nextStepCardTitle}>1. Practice Weak-Subject PYQs</h4>
+                      <p className={styles.nextStepCardDesc}>
+                        Solve 1,500+ curated Maharashtra exam MCQs with detailed explanations for your lowest-scoring topics.
+                      </p>
+                    </div>
+                  </div>
+                  <span className={styles.nextStepCardBtn}>
+                    <span>कमकुवत घटकांचा सराव करा (Practice)</span>
+                    <span className="material-symbols-outlined">arrow_forward</span>
                   </span>
-                  <span className={styles.roadmapValuePillItem}>
-                    <span className="material-symbols-outlined">work</span>
-                    <span>Live Eligible Govt Job Alerts</span>
+                </Link>
+
+                {/* Action Card 2: Official PYQ Directory */}
+                <Link
+                  href={pyqArchiveUrl}
+                  className={styles.nextStepCard}
+                  onClick={() => trackNextActionClick({
+                    action_type: 'view_pyq_archive',
+                    destination: pyqArchiveUrl,
+                    test_id: test.slug,
+                  })}
+                >
+                  <div className={styles.nextStepCardTop}>
+                    <span className={`material-symbols-outlined ${styles.nextStepCardIcon}`}>description</span>
+                    <div className={styles.nextStepCardContent}>
+                      <h4 className={styles.nextStepCardTitle}>2. Official Previous Year Papers</h4>
+                      <p className={styles.nextStepCardDesc}>
+                        View, solve, and analyze actual official previous year question papers in our distraction-free study workspace.
+                      </p>
+                    </div>
+                  </div>
+                  <span className={styles.nextStepCardBtn}>
+                    <span>मूळ प्रश्नपत्रिका पहा (View Papers)</span>
+                    <span className="material-symbols-outlined">arrow_forward</span>
                   </span>
-                  <span className={styles.roadmapValuePillItem}>
-                    <span className="material-symbols-outlined">smart_toy</span>
-                    <span>Curated AI Study Tools</span>
+                </Link>
+
+                {/* Action Card 3: Syllabus Tracker */}
+                <Link
+                  href={matchedSyllabus?.path || '/syllabus'}
+                  className={styles.nextStepCard}
+                  onClick={() => trackNextActionClick({
+                    action_type: 'view_syllabus_tracker',
+                    destination: matchedSyllabus?.path || '/syllabus',
+                    test_id: test.slug,
+                  })}
+                >
+                  <div className={styles.nextStepCardTop}>
+                    <span className={`material-symbols-outlined ${styles.nextStepCardIcon}`}>menu_book</span>
+                    <div className={styles.nextStepCardContent}>
+                      <h4 className={styles.nextStepCardTitle}>3. Step-by-Step Syllabus Tracker</h4>
+                      <p className={styles.nextStepCardDesc}>
+                        Check topic weightage, book recommendations, and track your syllabus completion percentage.
+                      </p>
+                    </div>
+                  </div>
+                  <span className={styles.nextStepCardBtn}>
+                    <span>अभ्यासक्रम ट्रॅकर उघडा (Syllabus)</span>
+                    <span className="material-symbols-outlined">arrow_forward</span>
                   </span>
-                  <span className={styles.roadmapValuePillItem}>
-                    <span className="material-symbols-outlined">chat</span>
-                    <span>WhatsApp Scorecard &amp; Rank Updates</span>
+                </Link>
+
+                {/* Action Card 4: Cutoff Strategy */}
+                <Link
+                  href="/cutoffs"
+                  className={styles.nextStepCard}
+                  onClick={() => trackNextActionClick({
+                    action_type: 'view_cutoff_strategy',
+                    destination: '/cutoffs',
+                    test_id: test.slug,
+                  })}
+                >
+                  <div className={styles.nextStepCardTop}>
+                    <span className={`material-symbols-outlined ${styles.nextStepCardIcon}`}>analytics</span>
+                    <div className={styles.nextStepCardContent}>
+                      <h4 className={styles.nextStepCardTitle}>4. Category Cutoff Benchmarks</h4>
+                      <p className={styles.nextStepCardDesc}>
+                        Compare your net score ({result.marksEarned}) against official category cutoffs to plan your target marks.
+                      </p>
+                    </div>
+                  </div>
+                  <span className={styles.nextStepCardBtn}>
+                    <span>कटऑफ विश्लेषण पहा (Cutoffs)</span>
+                    <span className="material-symbols-outlined">arrow_forward</span>
                   </span>
+                </Link>
+              </div>
+            </div>
+
+            {/* ── 3. Sign-In Value Recommendation Box ── */}
+            <div className={styles.signInRecCard} id="signin-recommendation-card">
+              <div className={styles.signInRecHeader}>
+                <div className={styles.signInRecBadge}>
+                  <span className="material-symbols-outlined">lock_open</span>
+                  <span>100% Free Aspirant Account</span>
+                </div>
+                <h3 className={styles.signInRecTitle}>
+                  💾 Don't Lose Your Mock Test Performance &amp; Mistake Notebook
+                </h3>
+                <p className={styles.signInRecDesc}>
+                  Create your free ExamUdaan account in 5 seconds to automatically save this test attempt, track rank improvements, and bookmark wrong answers:
+                </p>
+              </div>
+
+              <div className={styles.signInRecBenefits}>
+                <div className={styles.signInRecBenefitItem}>
+                  <span className={`material-symbols-outlined ${styles.signInRecBenefitIcon}`}>trending_up</span>
+                  <div className={styles.signInRecBenefitText}>
+                    <strong>Score Improvement Graph</strong>
+                    Track your growth across all mock tests with visual section accuracy charts.
+                  </div>
+                </div>
+
+                <div className={styles.signInRecBenefitItem}>
+                  <span className={`material-symbols-outlined ${styles.signInRecBenefitIcon}`}>bookmark</span>
+                  <div className={styles.signInRecBenefitText}>
+                    <strong>Personal Mistake Notebook</strong>
+                    All questions you answered wrong are automatically saved for quick revision before exam day.
+                  </div>
+                </div>
+
+                <div className={styles.signInRecBenefitItem}>
+                  <span className={`material-symbols-outlined ${styles.signInRecBenefitIcon}`}>leaderboard</span>
+                  <div className={styles.signInRecBenefitText}>
+                    <strong>Maharashtra State Leaderboard</strong>
+                    Simulate your real rank among 50,000+ Maharashtra government exam aspirants.
+                  </div>
+                </div>
+
+                <div className={styles.signInRecBenefitItem}>
+                  <span className={`material-symbols-outlined ${styles.signInRecBenefitIcon}`}>notifications_active</span>
+                  <div className={styles.signInRecBenefitText}>
+                    <strong>Hall Ticket &amp; Exam Alerts</strong>
+                    Receive instant WhatsApp and email notifications for your target exams.
+                  </div>
                 </div>
               </div>
 
-              {/* Form (If not saved yet) */}
+              <div className={styles.signInRecActions}>
+                <a
+                  href="/api/auth/google"
+                  className={styles.btnGoogleSignIn}
+                  onClick={() => trackSignInRecommendationClick({
+                    source: 'mock_test_result',
+                    exam_name: test.title,
+                    destination: '/api/auth/google',
+                  })}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                  </svg>
+                  <span>Continue with Google (One-Click)</span>
+                </a>
+
+                <Link
+                  href={`/login?redirect=${encodeURIComponent(`/mock-tests/${test.slug}`)}`}
+                  className={styles.btnEmailSignIn}
+                  onClick={() => trackSignInRecommendationClick({
+                    source: 'mock_test_result',
+                    exam_name: test.title,
+                    destination: '/login',
+                  })}
+                >
+                  <span className="material-symbols-outlined">mail</span>
+                  <span>Sign In with Email / Password</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* ── 4. Category Cutoff Gauge ── */}
+            {test.cutoffs && (
+              <div className={styles.cutoffCard}>
+                <h3 className={styles.cutoffCardTitle}>
+                  <span className={`material-symbols-outlined ${styles.cutoffVerifiedIcon}`}>verified</span>
+                  Official Category Cutoff Analysis (Your Score: {result.marksEarned})
+                </h3>
+                <div className={styles.cutoffGrid}>
+                  {Object.entries(test.cutoffs).map(([cat, cutoff]) => {
+                    const isPass = result.marksEarned >= cutoff
+                    const diff = Math.abs(result.marksEarned - cutoff).toFixed(1)
+                    return (
+                      <div key={cat} className={styles.cutoffPill}>
+                        <span className={styles.cutoffPillTitle}>{cat.toUpperCase()} Cutoff</span>
+                        <span className={styles.cutoffScore}>{cutoff}</span>
+                        {isPass ? (
+                          <span className={styles.cutoffStatusPass}>
+                            <span className={`material-symbols-outlined ${styles.cutoffStatusIcon}`}>check_circle</span>
+                            Cleared (+{diff})
+                          </span>
+                        ) : (
+                          <span className={styles.cutoffStatusFail}>
+                            <span className={`material-symbols-outlined ${styles.cutoffStatusIcon}`}>cancel</span>
+                            Missed by {diff}
+                          </span>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* ── 5. Optional Scorecard PDF & WhatsApp Alerts Form ── */}
+            <div className={styles.roadmapLeadCard}>
+              <div className={styles.roadmapLeadHeader}>
+                <div className={styles.roadmapLeadBadge}>
+                  <span className="material-symbols-outlined">chat</span>
+                  <span>WhatsApp Alert Service (Optional)</span>
+                </div>
+                <h3 className={styles.roadmapLeadTitle}>
+                  {hasSavedLead
+                    ? '✅ Scorecard & Rank Verified on WhatsApp'
+                    : '📲 Send Your PDF Scorecard & Rank to WhatsApp'}
+                </h3>
+                <p className={styles.roadmapLeadDesc}>
+                  {hasSavedLead
+                    ? 'Your scorecard has been registered! You will receive relevant recruitment notices and rank updates on your phone.'
+                    : 'Want a downloadable PDF copy of your performance summary and instant notification when official exam dates are announced? Enter your WhatsApp number below:'}
+                </p>
+              </div>
+
               {!hasSavedLead ? (
                 <div className={styles.leadFormContainer}>
                   <form onSubmit={handleSaveScorecard}>
@@ -663,7 +953,7 @@ export default function TestEngineClient({ test }) {
                         className={styles.leadSubmitBtn}
                       >
                         <span className="material-symbols-outlined">send</span>
-                        <span>{isSavingLead ? 'Saving...' : 'Save & Unlock Roadmap 🎯'}</span>
+                        <span>{isSavingLead ? 'Sending...' : 'Get on WhatsApp 📲'}</span>
                       </button>
                     </div>
                     {leadError && (
@@ -679,174 +969,25 @@ export default function TestEngineClient({ test }) {
                   </form>
                 </div>
               ) : (
-                /* Unlocked Personalized Results Area */
-                <div className={styles.roadmapUnlockedContent}>
-                  {roadmapData?.diagnosticMessage && (
-                    <div className={styles.diagnosticBox}>
-                      <span className={`material-symbols-outlined ${styles.diagnosticIcon}`}>
-                        error_outline
-                      </span>
-                      <div className={styles.diagnosticText}>
-                        <strong>Diagnostic Weakness Analysis: </strong>
-                        {roadmapData.diagnosticMessage}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className={styles.recGrid}>
-                    {roadmapData?.syllabusLink && (
-                      <Link href={roadmapData.syllabusLink.path} className={styles.recCard}>
-                        <div>
-                          <div className={styles.recCardTop}>
-                            <span className={`material-symbols-outlined ${styles.recCardIcon}`}>menu_book</span>
-                            <span className={styles.recCardTitle}>Targeted Syllabus &amp; PYQ Papers</span>
-                          </div>
-                          <p className={styles.recCardDesc}>{roadmapData.syllabusLink.title}</p>
-                        </div>
-                        <span className={styles.recCardAction}>
-                          <span>Open Syllabus Tracker</span>
-                          <span className="material-symbols-outlined">arrow_forward</span>
-                        </span>
-                      </Link>
-                    )}
-
-                    {roadmapData?.jobsLink && (
-                      <Link href={roadmapData.jobsLink.path} className={styles.recCard}>
-                        <div>
-                          <div className={styles.recCardTop}>
-                            <span className={`material-symbols-outlined ${styles.recCardIcon}`}>work</span>
-                            <span className={styles.recCardTitle}>Live Government Job Matches</span>
-                          </div>
-                          <p className={styles.recCardDesc}>{roadmapData.jobsLink.title}</p>
-                        </div>
-                        <span className={styles.recCardAction}>
-                          <span>View Open Vacancies</span>
-                          <span className="material-symbols-outlined">arrow_forward</span>
-                        </span>
-                      </Link>
-                    )}
+                <div className={styles.whatsappShareBar}>
+                  <div className={styles.saveConfirmedNote}>
+                    <span className="material-symbols-outlined">check_circle</span>
+                    <span>Scorecard &amp; Rank Registered Successfully!</span>
                   </div>
-
-                  {/* AI Tools for Weak Topics */}
-                  {roadmapData?.aiTools && roadmapData.aiTools.length > 0 && (
-                    <div className={styles.aiRecSection}>
-                      <div className={styles.aiRecSectionTitle}>
-                        <span className="material-symbols-outlined">smart_toy</span>
-                        <span>Curated AI Study Tools to Fix Your Bottlenecks:</span>
-                      </div>
-                      <div className={styles.aiRecGrid}>
-                        {roadmapData.aiTools.map((tool, i) => (
-                          <Link key={i} href={tool.path} className={styles.aiRecCard}>
-                            <div>
-                              <div className={styles.aiRecCardHead}>
-                                <span className="material-symbols-outlined">{tool.icon || 'auto_awesome'}</span>
-                                <span className={styles.aiRecCardName}>{tool.name}</span>
-                              </div>
-                              <p className={styles.aiRecCardBenefit}>{tool.benefit}</p>
-                            </div>
-                            <span className={styles.aiRecCardLink}>
-                              <span>View 10-Min Masterclass &amp; Prompts</span>
-                              <span className="material-symbols-outlined">arrow_forward</span>
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* WhatsApp Share Bar */}
-                  <div className={styles.whatsappShareBar}>
-                    <div className={styles.saveConfirmedNote}>
-                      <span className="material-symbols-outlined">check_circle</span>
-                      <span>Scorecard &amp; Personalized Roadmap Saved Successfully!</span>
-                    </div>
-                    <a
-                      href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                        `🚨 I scored ${result.percent}% on ExamUdaan's official mock test for ${test.title}! State Rank: #${result.stateRank}. Can you beat my score? Check your rank here: https://examudaan.in/mock-tests/${test.slug}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.whatsappShareBtn}
-                    >
-                      <span className="material-symbols-outlined">share</span>
-                      <span>Share Scorecard on WhatsApp</span>
-                    </a>
-                  </div>
+                  <a
+                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                      `🚨 I scored ${result.percent}% on ExamUdaan's official mock test for ${test.title}! State Rank: #${result.stateRank}. Can you beat my score? Check your rank here: https://examudaan.in/mock-tests/${test.slug}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.whatsappShareBtn}
+                  >
+                    <span className="material-symbols-outlined">share</span>
+                    <span>Share Scorecard on WhatsApp</span>
+                  </a>
                 </div>
               )}
             </div>
-
-            {/* Category Cutoff Gauge */}
-            {test.cutoffs && (
-              <div className={styles.cutoffCard}>
-                <h3 className={styles.cutoffCardTitle}>
-                  <span className={`material-symbols-outlined ${styles.cutoffVerifiedIcon}`}>verified</span>
-                  Official Category Cutoff Analysis (Your Score: {result.marksEarned})
-                </h3>
-                <div className={styles.cutoffGrid}>
-                  {Object.entries(test.cutoffs).map(([cat, cutoff]) => {
-                    const isPass = result.marksEarned >= cutoff
-                    const diff = Math.abs(result.marksEarned - cutoff).toFixed(1)
-                    return (
-                      <div key={cat} className={styles.cutoffPill}>
-                        <span className={styles.cutoffPillTitle}>{cat.toUpperCase()} Cutoff</span>
-                        <span className={styles.cutoffScore}>{cutoff}</span>
-                        {isPass ? (
-                          <span className={styles.cutoffStatusPass}>
-                            <span className={`material-symbols-outlined ${styles.cutoffStatusIcon}`}>check_circle</span>
-                            Cleared (+{diff})
-                          </span>
-                        ) : (
-                          <span className={styles.cutoffStatusFail}>
-                            <span className={`material-symbols-outlined ${styles.cutoffStatusIcon}`}>cancel</span>
-                            Missed by {diff}
-                          </span>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Section-wise Performance Breakdown */}
-            {result.sectionStats && result.sectionStats.length > 0 && (
-              <div className={styles.sectionBreakdownCard}>
-                <h3 className={styles.sectionBreakdownTitle}>
-                  📊 Section-wise Score & Accuracy Breakdown
-                </h3>
-                <table className={styles.sectionScoreTable}>
-                  <thead>
-                    <tr>
-                      <th>Section</th>
-                      <th>Total Qs</th>
-                      <th>Attempted</th>
-                      <th>Correct</th>
-                      <th>Wrong</th>
-                      <th>Marks</th>
-                      <th>Accuracy</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {result.sectionStats.map((s, idx) => (
-                      <tr key={idx}>
-                        <td className={styles.secName}>{s.name}</td>
-                        <td>{s.total}</td>
-                        <td>{s.attempted}</td>
-                        <td className={styles.secCorrect}>{s.correct}</td>
-                        <td className={styles.secWrong}>{s.wrong}</td>
-                        <td className={styles.secEarned}>{s.earned}/{s.maxMarks}</td>
-                        <td>
-                          <span className={`${styles.secAccuracyBadge} ${s.accuracy >= 70 ? styles.secAccuracyHigh : s.accuracy >= 45 ? styles.secAccuracyMid : styles.secAccuracyLow}`}>
-                            {s.accuracy}%
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
 
             {/* Syllabus Topic Revision & Learning Loop Card */}
             {matchedSyllabus && (

@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { permanentRedirect } from 'next/navigation'
 import DetailBreadcrumb from '../../../components/DetailBreadcrumb'
 import JobDetailTitle from '../../../components/JobDetailTitle'
+import ExamStudyHubCard from '../../../components/ExamStudyHubCard'
 import { T } from '../../../context/LanguageContext'
 import { query, queryOne } from '../../../lib/pgdb'
 import { buildAnswerKeyMetadata } from '../../../lib/seoMetadata'
@@ -95,16 +96,27 @@ const TYPE_TO_PATH = {
   syllabus:    '/schemes',
 }
 
+function deduplicateSlug(slug) {
+  if (!slug || typeof slug !== 'string') return slug
+  // Collapse repeated consecutive hyphenated prefixes like "charity-maha-charity-maha-charity-maha-2026-19810" -> "charity-maha-2026-19810"
+  return slug.replace(/\b([a-z0-9]+(?:-[a-z0-9]+){0,2})(?:-\1)+\b/gi, '$1')
+}
+
 export async function generateMetadata({ params }) {
   const resolvedParams = await params
-  const data = await getAnswerKeyData(resolvedParams.slug)
+  const cleanSlug = deduplicateSlug(resolvedParams.slug)
+  const data = await getAnswerKeyData(cleanSlug)
   if (!data) return { title: { absolute: 'Answer Key | ExamUdaan' } }
   const { en } = data
-  return buildAnswerKeyMetadata(en, resolvedParams.slug)
+  return buildAnswerKeyMetadata(en, cleanSlug)
 }
 
 export default async function AnswerKeyDetailPage({ params }) {
   const resolvedParams = await params
+  const cleanSlug = deduplicateSlug(resolvedParams.slug)
+  if (cleanSlug !== resolvedParams.slug) {
+    permanentRedirect(`/answer-keys/${cleanSlug}`)
+  }
   const data = await getAnswerKeyData(resolvedParams.slug)
 
   if (!data) {
@@ -147,7 +159,7 @@ export default async function AnswerKeyDetailPage({ params }) {
   const pdfLink = en.notification_pdf || en.source_url || null
 
   const allLinks = [
-    { label: 'Download Official Answer Key', url: answerKeyLink,                                          icon: 'fact_check' },
+    { label: 'View Official Answer Key',     url: answerKeyLink,                                          icon: 'fact_check' },
     { label: 'Official Notification PDF',    url: pdfLink && pdfLink !== answerKeyLink ? pdfLink : null,  icon: 'picture_as_pdf' },
     { label: 'Official Website',             url: en.application_links?.official_website || en.org_website, icon: 'language' },
     { label: 'Check Result',                 url: en.application_links?.result_link,                      icon: 'assignment_turned_in' },
@@ -305,8 +317,8 @@ export default async function AnswerKeyDetailPage({ params }) {
                 id="download-answer-key-btn"
                 style={{ background: 'linear-gradient(135deg,#15803D,#166534)' }}
               >
-                <span className="material-symbols-outlined fill" style={{ fontSize: 18 }}>download</span>
-                <T k="card.answer_key" fallback="Download Official Answer Key" />
+                <span className="material-symbols-outlined fill" style={{ fontSize: 18 }}>visibility</span>
+                <T k="card.answer_key" fallback="View Official Answer Key" />
               </a>
             )}
             {pdfLink && pdfLink !== answerKeyLink && (
@@ -474,6 +486,14 @@ export default async function AnswerKeyDetailPage({ params }) {
               </section>
             )}
 
+            {/* Universal Study & Score Calculation Hub */}
+            <ExamStudyHubCard
+              examTitle={en.title}
+              orgAcronym={en.org_acronym}
+              examSlug={en.slug}
+              sourceType="answer_key"
+            />
+
             {/* Disclaimer */}
             <div style={{ background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: 12, padding: '14px 18px', display: 'flex', gap: 10, alignItems: 'flex-start' }}>
               <span className="material-symbols-outlined" style={{ color: 'var(--primary)', fontSize: 20, flexShrink: 0, marginTop: 2 }}>info</span>
@@ -518,8 +538,8 @@ export default async function AnswerKeyDetailPage({ params }) {
                     id="sidebar-download-answer-key-btn"
                     style={{ width: '100%', justifyContent: 'center', marginTop: 16, background: 'linear-gradient(135deg,#15803D,#166534)' }}
                   >
-                    <span className="material-symbols-outlined fill" style={{ fontSize: 18 }}>download</span>
-                    <T k="card.answer_key" fallback="Download Answer Key" />
+                    <span className="material-symbols-outlined fill" style={{ fontSize: 18 }}>visibility</span>
+                    <T k="card.answer_key" fallback="View Answer Key" />
                   </a>
                 )}
               </div>

@@ -1280,5 +1280,221 @@
         "mpsc"
       ]
     }
+  ],
+  "bhc": [
+    {
+      "id": 9001,
+      "topic": "Bombay High Court History & Jurisdiction",
+      "subject": "General Knowledge",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "मुंबई उच्च न्यायालयाची (Bombay High Court) स्थापना कोणत्या वर्षी झाली असून त्याचे अधिकारक्षेत्र (Jurisdiction) खालीलपैकी कोणत्या राज्य व केंद्रशासित प्रदेशांवर आहे?",
+      "options": {
+        "A": "१८६२ (महाराष्ट्र, गोवा, दादरा व नगर हवेली आणि दमण व दीव)",
+        "B": "१९५० (फक्त महाराष्ट्र राज्य)",
+        "C": "१९६० (महाराष्ट्र व गुजरात राज्य)",
+        "D": "१८५८ (महाराष्ट्र, गोवा व कर्नाटक)"
+      },
+      "correct": "A",
+      "explanation": "मुंबई उच्च न्यायालयाची स्थापना १४ ऑगस्ट १८६२ रोजी झाली. याचे मुख्य पीठ मुंबई येथे असून नागपूर, औरंगाबाद (छत्रपती संभाजीनगर) आणि पणजी (गोवा) येथे खंडपीठे (Benches) आहेत. याचे अधिकारक्षेत्र महाराष्ट्र, गोवा राज्ये आणि दादरा व नगर हवेली आणि दमण व दीव केंद्रशासित प्रदेशावर आहे.",
+      "tags": [
+        "bombay high court",
+        "judiciary",
+        "high court benches",
+        "gk"
+      ]
+    },
+    {
+      "id": 9002,
+      "topic": "Computer Basics - MS Word Shortcuts",
+      "subject": "Computer Knowledge",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "In MS Word, which shortcut key is used to apply 'Right Alignment' to the selected paragraph?",
+      "options": {
+        "A": "Ctrl + L",
+        "B": "Ctrl + R",
+        "C": "Ctrl + E",
+        "D": "Ctrl + J"
+      },
+      "correct": "B",
+      "explanation": "Ctrl + R aligns selected text to the right. Ctrl + L is for Left alignment, Ctrl + E is for Center alignment, and Ctrl + J is for Justified alignment.",
+      "tags": [
+        "computer knowledge",
+        "ms word",
+        "shortcuts",
+        "bhc clerk"
+      ]
+    },
+    {
+      "id": 9003,
+      "topic": "Indian Constitution - High Court Writs",
+      "subject": "Polity",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "भारतीय राज्यघटनेच्या कोणत्या कलमानुसार उच्च न्यायालयास मूलभूत हक्कांच्या संरक्षणासाठी प्राधिकृत आदेश (Writs) जारी करण्याचा अधिकार आहे?",
+      "options": {
+        "A": "कलम ३२",
+        "B": "कलम २२६",
+        "C": "कलम १४३",
+        "D": "कलम २१४"
+      },
+      "correct": "B",
+      "explanation": "कलम २२६ नुसार उच्च न्यायालय हे बंदी प्रत्यक्षीकरण (Habeas Corpus), परमादेश (Mandamus), प्रतिषेध (Prohibition), अधिकार पृच्छा (Quo-Warranto) आणि उत्प्रेषण (Certiorari) हे ५ प्रकारचे प्राधिकार आदेश (Writs) काढू शकते. कलम ३२ नुसार हा अधिकार सर्वोच्च न्यायालयाला आहे.",
+      "tags": [
+        "polity",
+        "constitution",
+        "writs",
+        "article 226"
+      ]
+    },
+    {
+      "id": 9004,
+      "topic": "Marathi Grammar - प्रयोग (Prayog)",
+      "subject": "Marathi",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "'न्यायाधीशांनी आरोपीला दंड ठोठावला' — या वाक्यातील प्रयोग ओळखा:",
+      "options": {
+        "A": "कर्तरी प्रयोग",
+        "B": "कर्मणी प्रयोग",
+        "C": "भावे प्रयोग",
+        "D": "मिश्र प्रयोग"
+      },
+      "correct": "C",
+      "explanation": "जेव्हा क्रियापदाचे रूप कर्त्याच्या किंवा कर्माच्या लिंग, वचन किंवा पुरुषानुसार बदलत नाही तर नेहमी तृतीयपुरुषी, नपुंसकलिंगी, एकवचनी राहते, तेव्हा त्यास भावे प्रयोग म्हणतात. येथे कर्त्याला (न्यायाधीशांनी) आणि कर्माला (आरोपीला) प्रत्यय आहे.",
+      "tags": [
+        "marathi grammar",
+        "prayog",
+        "bhc clerk"
+      ]
+    },
+    {
+      "id": 9005,
+      "topic": "English Vocabulary - One Word Substitution",
+      "subject": "English",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "Select the correct one-word substitution: 'A written statement confirmed by oath or affirmation, for use as evidence in court.'",
+      "options": {
+        "A": "Affidavit",
+        "B": "Subpoena",
+        "C": "Warrant",
+        "D": "Indictment"
+      },
+      "correct": "A",
+      "explanation": "An 'Affidavit' is an officially sworn or affirmed written statement used as evidentiary document in court proceedings (शपथपत्र).",
+      "tags": [
+        "english",
+        "legal vocabulary",
+        "one word substitution"
+      ]
+    },
+    {
+      "id": 9006,
+      "topic": "Computer Basics - Storage & Memory",
+      "subject": "Computer Knowledge",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "Which of the following memories is volatile in nature and loses its contents when power is turned off?",
+      "options": {
+        "A": "ROM (Read Only Memory)",
+        "B": "RAM (Random Access Memory)",
+        "C": "SSD (Solid State Drive)",
+        "D": "Hard Disk Drive"
+      },
+      "correct": "B",
+      "explanation": "RAM (Random Access Memory) is a volatile primary memory. When power is shut down, the data stored in RAM is erased immediately.",
+      "tags": [
+        "computer knowledge",
+        "ram rom",
+        "hardware"
+      ]
+    },
+    {
+      "id": 9007,
+      "topic": "High Court Chief Justice Appointment",
+      "subject": "Polity",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "उच्च न्यायालयाच्या मुख्य न्यायाधीशांची नेमणूक कोणाकडून केली जाते?",
+      "options": {
+        "A": "भारताचे राष्ट्रपती",
+        "B": "संबंधित राज्याचे राज्यपाल",
+        "C": "भारताचे उपराष्ट्रपती",
+        "D": "राज्याचे मुख्यमंत्री"
+      },
+      "correct": "A",
+      "explanation": "भारतीय राज्यघटनेच्या कलम २१७ नुसार उच्च न्यायालयाच्या मुख्य न्यायाधीशांची नेमणूक भारताच्या राष्ट्रपतींकडून भारताचे सरन्यायाधीश (CJI) आणि संबंधित राज्याचे राज्यपाल यांच्याशी विचारविनिमय करून केली जाते.",
+      "tags": [
+        "polity",
+        "judiciary",
+        "president of india",
+        "appointment"
+      ]
+    },
+    {
+      "id": 9008,
+      "topic": "Marathi Vocabulary - विरुद्धार्थी शब्द",
+      "subject": "Marathi",
+      "exam": "Bombay High Court Peon Screening",
+      "year": 2024,
+      "question": "'कृतज्ञ' या शब्दाचा योग्य विरुद्धार्थी शब्द कोणता?",
+      "options": {
+        "A": "उपकारकर्ता",
+        "B": "कृतघ्न",
+        "C": "सज्जन",
+        "D": "दयाळू"
+      },
+      "correct": "B",
+      "explanation": "'कृतज्ञ' म्हणजे केलेले उपकार जाणणारा. याचा अचूक विरुद्धार्थी शब्द 'कृतघ्न' (केलेले उपकार विसरणारा किंवा अपकार करणारा) हा आहे.",
+      "tags": [
+        "marathi",
+        "antonyms",
+        "bhc peon"
+      ]
+    },
+    {
+      "id": 9009,
+      "topic": "Reasoning - Coding & Decoding",
+      "subject": "Reasoning",
+      "exam": "Bombay High Court Clerk Screening",
+      "year": 2024,
+      "question": "एका विशिष्ट सांकेतिक भाषेत 'COURT' हा शब्द 'DPVSU' असा लिहिला जातो, तर त्याच भाषेत 'JUDGE' हा शब्द कसा लिहिला जाईल?",
+      "options": {
+        "A": "KVEHF",
+        "B": "KVEEF",
+        "C": "KTCHF",
+        "D": "KVEGF"
+      },
+      "correct": "A",
+      "explanation": "प्रत्येक अक्षरामध्ये +१ जोडले आहे: C->D, O->P, U->V, R->S, T->U. त्याचप्रमाणे: J(+1)=K, U(+1)=V, D(+1)=E, G(+1)=H, E(+1)=F, म्हणून उत्तर 'KVEHF' येते.",
+      "tags": [
+        "reasoning",
+        "coding decoding",
+        "bhc clerk"
+      ]
+    },
+    {
+      "id": 9010,
+      "topic": "Maharashtra Geography - Benches of Bombay High Court",
+      "subject": "Geography",
+      "exam": "Bombay High Court Peon Screening",
+      "year": 2024,
+      "question": "मुंबई उच्च न्यायालयाचे कायमस्वरूपी खंडपीठ (Permanent Bench) गोव्यात कोणत्या ठिकाणी कार्यरत आहे?",
+      "options": {
+        "A": "वास्को द गामा",
+        "B": "मडगाव",
+        "C": "पणजी",
+        "D": "म्हापसा"
+      },
+      "correct": "C",
+      "explanation": "मुंबई उच्च न्यायालयाचे गोवा येथील कायमस्वरूपी खंडपीठ पणजी (Porvorim, Panaji) येथे १९८२ पासून कार्यरत आहे.",
+      "tags": [
+        "bombay high court",
+        "panaji bench",
+        "geography"
+      ]
+    }
   ]
 }

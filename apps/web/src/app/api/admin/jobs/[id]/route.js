@@ -13,9 +13,15 @@ export const PATCH = withAuth(async (request, { params }, user) => {
 
     // Build SET clause dynamically from the updates object
     // e.g. { title: 'New Title', status: 'active' } → "title = $1, status = $2"
-    const keys = Object.keys(updates)
+    // Whitelist allowed columns to eliminate any potential column injection
+    const ALLOWED_COLUMNS = new Set([
+      'title', 'post_name', 'vacancies', 'category_breakdown', 'qualification',
+      'salary_min', 'salary_max', 'age_limit_min', 'age_limit_max', 'status',
+      'apply_end_date', 'description'
+    ])
+    const keys = Object.keys(updates).filter(k => ALLOWED_COLUMNS.has(k))
     if (keys.length === 0) {
-      return NextResponse.json({ success: false, message: 'No fields to update' }, { status: 400 })
+      return NextResponse.json({ success: false, message: 'No valid fields to update' }, { status: 400 })
     }
 
     const setClauses = keys.map((key, i) => `"${key}" = $${i + 1}`).join(', ')

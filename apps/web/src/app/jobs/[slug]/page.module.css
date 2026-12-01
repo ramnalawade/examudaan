@@ -449,6 +449,119 @@
   gap: 8px;
 }
 
+/* ---- Main Column Syllabus & PYQ Study Callout ---- */
+.studyHubCallout {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border: 1.5px solid #fed7aa;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);
+}
+
+.studyHubHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.studyHubBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: #ea580c;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.studyHubBadgeIcon {
+  font-size: 13px;
+}
+
+.studyHubBtnIcon {
+  font-size: 18px;
+}
+
+.studyHubTitle {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #9a3412;
+  margin: 0;
+}
+
+.studyHubDesc {
+  font-size: 13.5px;
+  color: #7c2d12;
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+
+.studyHubGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .studyHubGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.studyHubActionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #ea580c;
+  color: #ffffff !important;
+  border: 1.5px solid #ea580c;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+  transition: all 0.15s ease;
+}
+
+.studyHubActionBtn:hover {
+  background: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+}
+
+.studyHubSecondaryBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #ea580c !important;
+  border: 1.5px solid #fed7aa;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.studyHubSecondaryBtn:hover {
+  background: #fff7ed;
+  border-color: #ea580c;
+  transform: translateY(-1px);
+}
+
 .telegramBtn {
   display: flex;
   align-items: center;

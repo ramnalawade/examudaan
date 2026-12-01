@@ -2659,6 +2659,320 @@ export const SYLLABUS_EXAMS = [
     youtubeQuery: "MAHA TET syllabus paper 1 paper 2 preparation strategy marathi",
     relatedExams: ["maharashtra-police", "maharashtra-talathi", "maharashtra-zp", "mpsc-combined"]
   },
+
+  // ────────────────────────────────────────────────────────────
+  // 18. Bombay High Court — Junior Clerk, Peon & Hamal Bharti
+  // ────────────────────────────────────────────────────────────
+  {
+    slug: "bombay-high-court-clerk-peon",
+    name: "मुंबई उच्च न्यायालय - कनिष्ठ लिपिक व शिपाई/हमाल भरती",
+    nameEn: "Bombay High Court Junior Clerk, Peon & Hamal Recruitment",
+    shortName: "Bombay High Court",
+    conductingBody: "High Court of Judicature at Bombay",
+    logo: "gavel",
+    color: "#0369A1",
+    examLevel: "State",
+    targetPosts: ["Junior Clerk (कनिष्ठ लिपिक)", "Peon / Hamal (शिपाई / हमाल)", "Stenographer Grade-3 (लघुलेखक)", "Court Driver"],
+    totalVacancies: "~5,793 (District Courts & High Court Benches)",
+    applicationFee: { general: "₹1000", reserved: "₹900" },
+    ageLimit: { min: 18, max: 38, scStRelax: 5, obcRelax: 3, pwdRelax: 7, maxReserved: 43 },
+    eligibility: "Clerk: Graduate in any faculty with English Typing (40 wpm), Marathi Typing (30 wpm) & GCC-TBC/MS-CIT computer certificate. Peon/Hamal: Minimum 7th/10th Standard Pass with sound health and character.",
+    stages: [
+      "Stage 1: Screening Test (चाळणी परीक्षा — 90 Marks for Clerk / 30 Marks for Peon)",
+      "Stage 2: Marathi & English Typing Test (40 Marks for Clerk)",
+      "Stage 3: Viva-voce / Interview (मुलाखत — 20 Marks for Clerk / 10 Marks for Peon)"
+    ],
+    officialWebsite: "https://bombayhighcourt.gov.in/bhc/",
+    notificationUrl: "https://bombayhighcourt.gov.in/bhc/all-notifications",
+    papers: [
+      {
+        stage: "Stage 1: Screening Test (चाळणी परीक्षा)",
+        papers: [
+          {
+            name: "Junior Clerk Screening Test (कनिष्ठ लिपिक)",
+            marks: 90,
+            questions: 90,
+            duration: "90 minutes",
+            type: "MCQ (Objective Multiple Choice)",
+            topics: [
+              { name: "General Knowledge & Current Affairs", subtopics: ["History of Maharashtra & India", "Civics & Indian Constitution basics", "Geography & Natural Resources", "Recent National & Legal Current Events", "General Science basics"] },
+              { name: "Marathi Language & Grammar", subtopics: ["समानार्थी व विरुद्धार्थी शब्द", "शब्दसमूहाबद्दल एक शब्द", "वाक्यप्रचार व म्हणी", "व्याकरण (काळ, विभक्ती, लिंग, वचन)", "शुद्धलेखन व उतारा आकलन"] },
+              { name: "English Language & Comprehension", subtopics: ["Vocabulary (Synonyms & Antonyms)", "One-word Substitution", "Idioms & Phrases", "Grammar (Tenses, Prepositions, Conjunctions)", "Sentence Correction & Reading Comprehension"] },
+              { name: "Computer Basics & IT Aptitude", subtopics: ["Fundamentals of Computers & OS", "MS Office (Word, Excel, PowerPoint)", "Internet, Email & Digital Security", "Cyber Law basics & Typing shortcuts"] }
+            ]
+          },
+          {
+            name: "Peon / Hamal Screening Test (शिपाई / हमाल)",
+            marks: 30,
+            questions: 30,
+            duration: "30 minutes",
+            type: "MCQ (Basic Aptitude & General Knowledge)",
+            topics: [
+              { name: "General Knowledge & Civics", subtopics: ["General Knowledge of Maharashtra", "Everyday Civics & Cleanliness", "Basic Numerical Aptitude"] },
+              { name: "Basic Marathi & English", subtopics: ["सामान्य मराठी शब्दसंग्रह", "Basic English signs & vocabulary", "Court etiquettes & duties"] }
+            ]
+          }
+        ]
+      },
+      {
+        stage: "Stage 2: Typing Skill Test (फक्त लिपिक पदासाठी)",
+        papers: [
+          {
+            name: "Marathi Typing Test",
+            marks: 20,
+            questions: "300 Words",
+            duration: "10 minutes",
+            type: "Typing Test (30 wpm speed standard)"
+          },
+          {
+            name: "English Typing Test",
+            marks: 20,
+            questions: "400 Words",
+            duration: "10 minutes",
+            type: "Typing Test (40 wpm speed standard)"
+          }
+        ]
+      },
+      {
+        stage: "Stage 3: Viva-Voce / Interview (मुलाखत)",
+        papers: [
+          {
+            name: "Personal Interview",
+            marks: 20,
+            questions: "Personal Interaction",
+            duration: "10–15 minutes",
+            type: "Viva-voce before District Judges Panel (Suitability, typing certificates verification, communication skills)"
+          }
+        ]
+      }
+    ],
+    officialPdfs: [],
+    books: [
+      { title: "सुगम मराठी व्याकरण व लेखन — मो. रा. वाळंबे", useFor: "Marathi Language & Grammar (20+ Marks)" },
+      { title: "High School English Grammar & Composition — Wren & Martin", useFor: "English Grammar & Vocabulary" },
+      { title: "तात्यांचा ठोकळा (General Knowledge) — तात्या (Eknath Patil)", useFor: "GK, History, Civics & Maharashtra Geography" },
+      { title: "Computer Knowledge & MS-Office Guide — Arihant / Lucent", useFor: "Computer Basics & MS Office Questions" }
+    ],
+    youtubeQuery: "Bombay high court clerk peon screening test syllabus preparation strategy marathi",
+    relatedExams: ["mpsc-group-c", "maharashtra-talathi", "maharashtra-zp"]
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // 19. MahaTransco & MahaGenco — Lower Division Clerk (LDC/UDC)
+  // ────────────────────────────────────────────────────────────
+  {
+    slug: "mahatransco-ldc-udc",
+    name: "महापारेषण व महानिर्मिती - कनिष्ठ लिपिक (HR/Accounts) भरती",
+    nameEn: "MahaTransco & MahaGenco Lower Division Clerk (LDC/UDC) Recruitment",
+    shortName: "MahaTransco LDC",
+    conductingBody: "Maharashtra State Electricity Transmission Co. Ltd. (IBPS Exam Pattern)",
+    logo: "bolt",
+    color: "#D97706",
+    examLevel: "State",
+    targetPosts: ["Lower Division Clerk - HR (कनिष्ठ लिपिक मानव संसाधन)", "Lower Division Clerk - Accounts (लेखा लिपिक)", "Upper Division Clerk", "Junior Security Officer"],
+    totalVacancies: "~890 (MahaTransco & MahaGenco combined)",
+    applicationFee: { general: "₹500 + GST", reserved: "₹250 + GST" },
+    ageLimit: { min: 18, max: 38, scStRelax: 5, obcRelax: 3, pwdRelax: 10, maxReserved: 43 },
+    eligibility: "LDC (HR): Any Graduate with MSCIT & English/Marathi Typing. LDC (Accounts): B.Com / M.Com with MSCIT & Typing. Domicile of Maharashtra mandatory.",
+    stages: ["Online CBT Examination (150 Marks, 150 Questions, 120 Minutes — Negative Marking 1/4th)"],
+    officialWebsite: "https://www.mahatransco.in",
+    notificationUrl: "https://www.mahatransco.in/career/active",
+    papers: [
+      {
+        stage: "Online CBT Examination (IBPS Pattern — 150 Marks)",
+        papers: [
+          {
+            name: "LDC (HR & General Cadre) Composite Paper",
+            marks: 150,
+            questions: 150,
+            duration: "120 minutes",
+            type: "Online CBT (Negative Marking 0.25)",
+            topics: [
+              { name: "Reasoning & Logical Ability", subtopics: ["Syllogism & Inequalities", "Coding-Decoding & Blood Relations", "Seating Arrangement & Puzzles (Circular, Linear, Floor)", "Direction Sense & Alphanumeric Series", "Data Sufficiency & Statement Assumptions"] },
+              { name: "Quantitative Aptitude", subtopics: ["Simplification & Approximation", "Number Series & Quadratic Equations", "Arithmetic (Percentage, Profit & Loss, Ratio, Average, Time & Work, Speed-Distance)", "Data Interpretation (Bar Graph, Line Chart, Pie Chart, Caselet)"] },
+              { name: "Marathi Language (मराठी भाषा)", subtopics: ["मराठी व्याकरण (संधी, समास, काळ, प्रयोग)", "वाक्यरचना व शब्दसंग्रह", "समानार्थी व विरुद्धार्थी शब्द", "म्हणी व वाक्प्रचार", "उतारा वाचन व आकलन"] },
+              { name: "English Language", subtopics: ["Reading Comprehension", "Cloze Test & Para Jumbles", "Spotting Errors & Sentence Improvement", "Fill in the Blanks & Phrase Replacement"] }
+            ]
+          },
+          {
+            name: "LDC (Accounts Cadre) Professional Paper",
+            marks: 150,
+            questions: 150,
+            duration: "120 minutes",
+            type: "Online CBT (50 Qs Professional Knowledge + 100 Qs General)",
+            topics: [
+              { name: "Professional Knowledge (Accountancy)", subtopics: ["Principles of Accounting & Financial Statements", "Tally, GST & TDS Compliance", "Cost Accounting & Budgetary Control", "Auditing & Company Law basics"] },
+              { name: "Aptitude, Reasoning, Marathi & English", subtopics: ["General Reasoning (40 Qs)", "Quantitative Aptitude (20 Qs)", "Marathi Language (20 Qs)", "English Language (20 Qs)"] }
+            ]
+          }
+        ]
+      }
+    ],
+    officialPdfs: [],
+    books: [
+      { title: "Quantitative Aptitude for Competitive Examinations — R.S. Aggarwal", useFor: "Arithmetic & DI (IBPS Pattern)" },
+      { title: "A Modern Approach to Verbal & Non-Verbal Reasoning — R.S. Aggarwal", useFor: "Puzzles & Logical Reasoning" },
+      { title: "संपूर्ण मराठी व्याकरण — बाळासाहेब शिंदे", useFor: "Marathi Grammar (20 Marks)" },
+      { title: "Objective General English — S.P. Bakshi", useFor: "English Language & Comprehension" }
+    ],
+    youtubeQuery: "Mahatransco LDC syllabus exam pattern preparation strategy marathi",
+    relatedExams: ["mahadiscom-ae-je", "mpsc-group-c", "maharashtra-talathi"]
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // 20. Directorate of Town Planning (DTP) — Rachana Sahayak & TPA
+  // ────────────────────────────────────────────────────────────
+  {
+    slug: "dtp-tpa-rachana-sahayak",
+    name: "नगर रचना व मूल्यनिर्धारण - रचना सहाय्यक भरती (DTP TPA)",
+    nameEn: "Directorate of Town Planning Rachana Sahayak & Town Planning Assistant",
+    shortName: "DTP Rachana Sahayak",
+    conductingBody: "Directorate of Town Planning and Valuation Maharashtra",
+    logo: "architecture",
+    color: "#0D9488",
+    examLevel: "State",
+    targetPosts: ["Town Planning Assistant / TPA (रचना सहाय्यक)", "Planning Assistant", "Cadastral Surveyor", "Junior Draughtsman"],
+    totalVacancies: "~289 (DTP Group B & C)",
+    applicationFee: { general: "₹1000", reserved: "₹900" },
+    ageLimit: { min: 18, max: 38, scStRelax: 5, obcRelax: 3, pwdRelax: 10, maxReserved: 43 },
+    eligibility: "Degree or Diploma in Civil Engineering / Architecture / Town Planning from a recognized University or AICTE approved institute.",
+    stages: ["Online Written CBT Examination (100 Questions, 200 Marks, 120 Minutes)"],
+    officialWebsite: "https://dtp.maharashtra.gov.in",
+    notificationUrl: "https://dtp.maharashtra.gov.in",
+    papers: [
+      {
+        stage: "Online CBT Examination (200 Marks — 100 Questions)",
+        papers: [
+          {
+            name: "Technical & General Composite Paper",
+            marks: 200,
+            questions: 100,
+            duration: "120 minutes",
+            type: "Online CBT (50 Technical Qs + 50 Non-Technical Qs)",
+            topics: [
+              { name: "Technical Domain (Town Planning & Civil Engg — 100 Marks)", subtopics: ["Principles of Town Planning & Zoning Regulations", "Maharashtra Regional & Town Planning Act (MRTP Act 1966)", "Building Bye-laws & Unified DCPR (UDCPR 2020)", "Surveying (Levelling, Theodolite, Total Station, GIS & Remote Sensing)", "Valuation Principles, Land Acquisition Act & Depreciation", "Environmental Planning & Transportation Engineering basics"] },
+              { name: "General Knowledge & Maharashtra Affairs (30 Marks)", subtopics: ["Maharashtra History, Geography & Administrative setup", "Urbanization trends & smart cities initiatives", "Current State & National Affairs"] },
+              { name: "Marathi Language & Grammar (30 Marks)", subtopics: ["समानार्थी, विरुद्धार्थी शब्द, वाक्यरूपांतर", "काळ, समास, विभक्ती", "उतारा वाचन"] },
+              { name: "English Language (20 Marks)", subtopics: ["Vocabulary, Grammar, Sentence Completion, Comprehension"] },
+              { name: "Logical Reasoning & Mental Ability (20 Marks)", subtopics: ["Analogies, Series, Coding-Decoding, Spatial Visualization"] }
+            ]
+          }
+        ]
+      }
+    ],
+    officialPdfs: [],
+    books: [
+      { title: "Town Planning — Rangwala / S.C. Rangwala", useFor: "Core Technical Concepts & Zoning" },
+      { title: "Unified Development Control & Promotion Regulations (UDCPR 2020) Official Document", useFor: "Maharashtra By-laws & Regulations" },
+      { title: "Civil Engineering: Through Objective Type Questions — S.P. Gupta & S.S. Gupta", useFor: "Surveying, Building Construction & Valuation" },
+      { title: "सुगम मराठी व्याकरण — मो. रा. वाळंबे", useFor: "Marathi Language (30 Marks)" }
+    ],
+    youtubeQuery: "DTP town planning assistant rachana sahayak syllabus marathi",
+    relatedExams: ["mpsc-combined", "maharashtra-nagar-parishad", "mahadiscom-ae-je"]
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // 21. TRTI Pune — Pre-Examination Training CET (UPSC/MPSC)
+  // ────────────────────────────────────────────────────────────
+  {
+    slug: "trti-cet",
+    name: "टीआरटीआय पुणे - यूपीएससी व एमपीएससी पूर्व-परीक्षा प्रशिक्षण CET",
+    nameEn: "TRTI Pune UPSC & MPSC Pre-Exam Training Entrance Test (CET)",
+    shortName: "TRTI CET Pune",
+    conductingBody: "Tribal Research & Training Institute Pune (Government of Maharashtra)",
+    logo: "school",
+    color: "#7C3AED",
+    examLevel: "State",
+    targetPosts: ["UPSC Civil Services Free Residential Coaching Scheme", "MPSC Rajyaseva / Combined Free Coaching Scheme", "Monthly Stipend Scheme (₹9,000–₹13,000/month)"],
+    totalVacancies: "~250 Seats (UPSC & MPSC Coaching Batches)",
+    applicationFee: { general: "Free (ST Candidates)", reserved: "Free" },
+    ageLimit: { min: 21, max: 35 },
+    eligibility: "Scheduled Tribe (ST) candidates of Maharashtra domicile who have completed Graduation. Annual family income must be under ₹8,00,000.",
+    stages: ["TRTI State-Level CET Written Examination (100 Questions, 200 Marks, 120 Minutes)"],
+    officialWebsite: "https://trti.maharashtra.gov.in",
+    notificationUrl: "https://trti.maharashtra.gov.in",
+    papers: [
+      {
+        stage: "Written Entrance Examination (200 Marks)",
+        papers: [
+          {
+            name: "General Studies & CSAT Paper",
+            marks: 200,
+            questions: 100,
+            duration: "120 minutes",
+            type: "MCQ (UPSC/MPSC Prelims Pattern)",
+            topics: [
+              { name: "History & Culture", subtopics: ["Ancient, Medieval & Modern Indian History", "Tribal Freedom Fighters of Maharashtra (Birsa Munda, Tantia Bhil, Baburao Shedmake)", "Maharashtra Social Reform Movements"] },
+              { name: "Geography & Ecology", subtopics: ["Physical & Economic Geography of Maharashtra & India", "Forest Rights Act (FRA 2006) & PESA Act 1996", "Biodiversity & Environmental Conservation"] },
+              { name: "Polity, Constitution & Governance", subtopics: ["Preamble, Fundamental Rights & Directive Principles", "5th & 6th Schedules of Constitution", "Panchayati Raj & Tribal Welfare Governance"] },
+              { name: "Economy, Science & CSAT", subtopics: ["Indian Economy, Budget & Welfare Schemes", "General Science & Technology", "Reading Comprehension, Logical Reasoning & Mental Ability"] }
+            ]
+          }
+        ]
+      }
+    ],
+    officialPdfs: [],
+    books: [
+      { title: "Indian Polity — M. Laxmikanth", useFor: "Constitution, Preamble & Scheduled Areas Governance" },
+      { title: "A Brief History of Modern India — Spectrum (Rajiv Ahir)", useFor: "Freedom Struggle & Social Reformers" },
+      { title: "महाराष्ट्र स्टेट बोर्ड व NCERT इयत्ता ६ वी ते १२ वी पाठ्यपुस्तके", useFor: "Core General Studies Foundation" },
+      { title: "पेसा (PESA) व वन हक्क कायदा (FRA 2006) संदर्भ माहिती — TRTI प्रकाशने", useFor: "Tribal Laws & Forest Rights" }
+    ],
+    youtubeQuery: "TRTI CET UPSC MPSC entrance exam preparation syllabus marathi",
+    relatedExams: ["mpsc-state-services", "mpsc-combined", "upsc-cse"]
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // 22. Women & Child Development (WCD) — Mukhya Sevika / Supervisor
+  // ────────────────────────────────────────────────────────────
+  {
+    slug: "wcd-mukhya-sevika",
+    name: "महिला व बाल विकास - मुख्य सेविका / अंगणवाडी पर्यवेक्षिका भरती",
+    nameEn: "WCD Maharashtra Mukhya Sevika / Anganwadi Supervisor Recruitment",
+    shortName: "WCD Mukhya Sevika",
+    conductingBody: "Women & Child Development Department Maharashtra / ZP Administration",
+    logo: "family_restroom",
+    color: "#BE185D",
+    examLevel: "State",
+    targetPosts: ["Mukhya Sevika (मुख्य सेविका)", "Anganwadi Supervisor (अंगणवाडी पर्यवेक्षिका)", "District Child Protection Officer"],
+    totalVacancies: "~272 (Statewide Vacancies)",
+    applicationFee: { general: "₹1000", reserved: "₹900" },
+    ageLimit: { min: 21, max: 38, scStRelax: 5, obcRelax: 3, pwdRelax: 10, maxReserved: 43 },
+    eligibility: "Female candidates possessing a Degree in Sociology, Home Science, Child Development, Social Work (BSW/MSW), or Nutrition from a recognized university.",
+    stages: ["Online CBT Examination (100 Questions, 200 Marks, 120 Minutes — Negative Marking 1/4th)"],
+    officialWebsite: "https://womenchild.maharashtra.gov.in",
+    notificationUrl: "https://womenchild.maharashtra.gov.in",
+    papers: [
+      {
+        stage: "Online CBT Examination (200 Marks — 100 Questions)",
+        papers: [
+          {
+            name: "Mukhya Sevika Composite Written Examination",
+            marks: 200,
+            questions: 100,
+            duration: "120 minutes",
+            type: "Online CBT (40 Qs Domain Technical + 60 Qs General)",
+            topics: [
+              { name: "Domain Knowledge (बालविकास, पोषण व समाजशास्त्र — 80 Marks)", subtopics: ["Child Psychology & Stages of Child Development", "Maternal & Child Nutrition, Immunization & Health Care", "ICDS Scheme Objectives & Anganwadi Management", "POCSO Act, Juvenile Justice Act & Domestic Violence Act", "Central & State Welfare Schemes for Women & Children (Poshan Abhiyaan, Majhi Kanya Bhagyashree)"] },
+              { name: "Marathi Language & Grammar (30 Marks)", subtopics: ["मराठी व्याकरण, शब्दसंपदा, म्हणी व वाक्प्रचार, उतारा वाचन"] },
+              { name: "English Language (30 Marks)", subtopics: ["English Grammar, Vocabulary, Synonyms/Antonyms, Comprehension"] },
+              { name: "General Knowledge & Social Reforms (30 Marks)", subtopics: ["Maharashtra Social Reformers (Savitribai Phule, Mahatma Phule, Shahu Maharaj)", "Maharashtra Geography & Rural Governance", "Current Affairs"] },
+              { name: "Logical Reasoning & Basic Maths (30 Marks)", subtopics: ["Analytical Reasoning, Blood Relations, Number Series, Basic Percentages & Averages"] }
+            ]
+          }
+        ]
+      }
+    ],
+    officialPdfs: [],
+    books: [
+      { title: "मुख्य सेविका / अंगणवाडी पर्यवेक्षिका संपूर्ण मार्गदर्शक — फडके प्रकाशन / के'सागर", useFor: "Domain Child Development, Nutrition & ICDS Rules" },
+      { title: "सुगम मराठी व्याकरण व लेखन — मो. रा. वाळंबे", useFor: "Marathi Language & Grammar" },
+      { title: "महिला व बालकल्याण कायदे व योजना — शासकीय संदर्भ पुस्तिका", useFor: "POCSO, JJ Act & Nutrition Welfare Schemes" },
+      { title: "बुद्धिमत्ता चाचणी व अंकगणित — सचिन ढवळे / पंढरीनाथ राणे", useFor: "Logical Reasoning & Quantitative Aptitude" }
+    ],
+    youtubeQuery: "WCD mukhya sevika anganwadi supervisor syllabus exam pattern marathi",
+    relatedExams: ["maharashtra-zp", "mpsc-group-c", "maharashtra-talathi"]
+  },
 ]
 
 // Defensive Aliases: Map legacy or previously broadcasted syllabus slugs to real canonical exams
@@ -2675,6 +2989,21 @@ export const SYLLABUS_SLUG_ALIASES = {
   'mahatet': 'maha-tet',
   'mahatet-syllabus': 'maha-tet',
   'tet-mahatet': 'maha-tet',
+  'bombay-high-court': 'bombay-high-court-clerk-peon',
+  'bombay-high-court-clerk': 'bombay-high-court-clerk-peon',
+  'bhc-clerk': 'bombay-high-court-clerk-peon',
+  'bhc-peon': 'bombay-high-court-clerk-peon',
+  'mahatransco-ldc': 'mahatransco-ldc-udc',
+  'mahatransco-syllabus': 'mahatransco-ldc-udc',
+  'mahagenco-ldc': 'mahatransco-ldc-udc',
+  'dtp-tpa': 'dtp-tpa-rachana-sahayak',
+  'rachana-sahayak': 'dtp-tpa-rachana-sahayak',
+  'dtp-syllabus': 'dtp-tpa-rachana-sahayak',
+  'trti-cet-syllabus': 'trti-cet',
+  'trti-upsc': 'trti-cet',
+  'mukhya-sevika': 'wcd-mukhya-sevika',
+  'wcd-supervisor': 'wcd-mukhya-sevika',
+  'anganwadi-supervisor': 'wcd-mukhya-sevika',
 }
 
 // Helper: get exam by slug with verified downloadable officialPdfs only
@@ -2708,6 +3037,11 @@ export function getMockTestForExam(slug) {
     'maharashtra-zp': { slug: 'maharashtra-talathi-tcs-mock', label: 'ZP भरती IBPS Mock Drill' },
     'maharashtra-nagar-parishad': { slug: 'maharashtra-talathi-tcs-mock', label: 'नगर परिषद TCS Mock Drill' },
     'maha-tet': { slug: 'mpsc-combined-full-prelims', label: 'TET Pedagogy & GS Mock' },
+    'bombay-high-court-clerk-peon': { slug: 'mpsc-combined-full-prelims', label: 'BHC चाळणी परीक्षा Mock Test' },
+    'mahatransco-ldc-udc': { slug: 'maharashtra-talathi-tcs-mock', label: 'MahaTransco LDC IBPS Mock' },
+    'dtp-tpa-rachana-sahayak': { slug: 'mpsc-combined-full-prelims', label: 'DTP रचना सहाय्यक Mock Drill' },
+    'trti-cet': { slug: 'mpsc-combined-full-prelims', label: 'TRTI CET GS & CSAT Mock' },
+    'wcd-mukhya-sevika': { slug: 'maharashtra-talathi-tcs-mock', label: 'मुख्य सेविका बालविकास Mock' },
     'ssc-cgl': { slug: 'ssc-cgl-general-awareness', label: 'SSC CGL General Awareness Mock' },
     'ssc-chsl': { slug: 'ssc-cgl-general-awareness', label: 'SSC General Awareness Drill' },
   }
@@ -2765,7 +3099,37 @@ export function getSyllabusForJob(job) {
   if (text.includes('arogya') || text.includes('आरोग्य') || text.includes('nurse') || text.includes('pharmacist') || text.includes('परिचारिका')) {
     return { slug: 'maharashtra-arogya-vibhag', name: 'सार्वजनिक आरोग्य विभाग भरती', path: '/syllabus/maharashtra-arogya-vibhag' }
   }
-  if (text.includes('mahadiscom') || text.includes('महावितरण') || text.includes('महापारेषण') || text.includes('mahatransco')) {
+  if (text.includes('bombay high court') || text.includes('उच्च न्यायालय') || job.org_acronym === 'BOMBAYHC' || text.includes('bhc')) {
+    return { slug: 'bombay-high-court-clerk-peon', name: 'मुंबई उच्च न्यायालय - कनिष्ठ लिपिक व शिपाई/हमाल', path: '/syllabus/bombay-high-court-clerk-peon' }
+  }
+  if (text.includes('excise') || text.includes('उत्पादन शुल्क') || job.org_acronym === 'EXCISE_MAHA') {
+    return { slug: 'mpsc-group-c', name: 'महाराष्ट्र राज्य उत्पादन शुल्क (जवान व स्टेनो)', path: '/syllabus/mpsc-group-c' }
+  }
+  if (text.includes('charity') || text.includes('धर्मादाय') || job.org_acronym === 'CHARITY_MAHA') {
+    return { slug: 'bombay-high-court-clerk-peon', name: 'धर्मादाय आयुक्त कार्यालय - लिपिक व शिपाई', path: '/syllabus/bombay-high-court-clerk-peon' }
+  }
+  if (text.includes('samaj kalyan') || text.includes('समाज कल्याण') || job.org_acronym === 'SJSA') {
+    return { slug: 'mpsc-combined', name: 'समाज कल्याण विभाग (गृहप्रमुख व निरीक्षक)', path: '/syllabus/mpsc-combined' }
+  }
+  if (text.includes('adivasi') || text.includes('आदिवासी') || job.org_acronym === 'ADIVASI') {
+    return { slug: 'maha-tet', name: 'आदिवासी विकास विभाग - शिक्षक व गृहप्रमुख', path: '/syllabus/maha-tet' }
+  }
+  if (text.includes('jalsampada') || text.includes('जलसंपदा') || text.includes('wrd') || job.org_acronym === 'WRD_MAHA') {
+    return { slug: 'mahadiscom-ae-je', name: 'जलसंपदा विभाग (WRD) - कनिष्ठ अभियंता (JE)', path: '/syllabus/mahadiscom-ae-je' }
+  }
+  if (text.includes('trti') || text.includes('टीआरटीआय') || job.org_acronym === 'TRTI') {
+    return { slug: 'trti-cet', name: 'टीआरटीआय पुणे - पूर्व-परीक्षा प्रशिक्षण CET', path: '/syllabus/trti-cet' }
+  }
+  if (text.includes('dtp') || text.includes('रचना सहाय्यक') || text.includes('town planning') || job.org_acronym === 'DTP') {
+    return { slug: 'dtp-tpa-rachana-sahayak', name: 'नगर रचना - रचना सहाय्यक व TPA', path: '/syllabus/dtp-tpa-rachana-sahayak' }
+  }
+  if (text.includes('mukhya sevika') || text.includes('मुख्य सेविका') || text.includes('पर्यवेक्षिका') || job.org_acronym === 'WCD_MAHA' || text.includes('anganwadi supervisor')) {
+    return { slug: 'wcd-mukhya-sevika', name: 'महिला व बाल विकास - मुख्य सेविका / पर्यवेक्षिका', path: '/syllabus/wcd-mukhya-sevika' }
+  }
+  if (text.includes('mahadiscom') || text.includes('महावितरण') || text.includes('महापारेषण') || text.includes('mahatransco') || text.includes('mahagenco') || job.org_acronym === 'MAHATRANSCO' || job.org_acronym === 'MAHAGENCO') {
+    if (text.includes('clerk') || text.includes('लिपिक') || text.includes('ldc') || text.includes('udc') || text.includes('accounts')) {
+      return { slug: 'mahatransco-ldc-udc', name: 'महापारेषण व महानिर्मिती - कनिष्ठ लिपिक (LDC/UDC)', path: '/syllabus/mahatransco-ldc-udc' }
+    }
     return { slug: 'mahadiscom-ae-je', name: 'महावितरण व महापारेषण AE & JE', path: '/syllabus/mahadiscom-ae-je' }
   }
   if (text.includes('krushi') || text.includes('कृषी सेवक') || text.includes('कृषी सहाय्यक')) {
@@ -2797,6 +3161,19 @@ export function getSyllabusForJob(job) {
     return { slug: 'upsc-cse', name: 'UPSC Civil Services Examination', path: '/syllabus/upsc-cse' }
   }
   return null
+}
+
+// Helper: get exact dedicated PYQ directory link for an exam slug
+export function getPyqArchiveForSlug(slug) {
+  if (!slug) return '/question-papers'
+  if (slug === 'mpsc-state-services' || slug.includes('rajyaseva')) return '/mpsc/rajyaseva-previous-year-papers'
+  if (slug === 'mpsc-combined' || slug.includes('group-b')) return '/mpsc/group-b-previous-year-papers'
+  if (slug === 'mpsc-group-c' || slug.includes('group-c') || slug.includes('excise')) return '/mpsc/group-c-previous-year-papers'
+  if (slug === 'bombay-high-court-clerk-peon' || slug.includes('bombay') || slug.includes('bhc') || slug.includes('charity')) return '/bombay-high-court-question-papers'
+  if (slug === 'maharashtra-police' || slug.includes('police')) return '/police-bharti-question-papers'
+  if (slug === 'maharashtra-talathi' || slug.includes('talathi')) return '/talathi-question-papers'
+  if (slug === 'maha-tet' || slug.includes('tet')) return '/mahatet-previous-year-papers'
+  return '/question-papers'
 }
 
 // All exam slugs for static generation (includes canonical slugs & aliases)
